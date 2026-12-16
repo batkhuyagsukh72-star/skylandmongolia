@@ -43,13 +43,17 @@ function skyBoot() {
   $$('[data-mark]').forEach(function (el, i) { el.innerHTML = markSVG(i); });
 
   /* ---------- language ---------- */
-  /* eight languages; content typed in /admin has English and Mongolian, the others come from the translation table (i18n.js) and fall back to English */
+  /* eight languages; content typed in /admin has English and Mongolian, the others come from the translation tables (i18n files, then site.tx written by /admin) and fall back to English */
   var LANGS = D.langs || [{ id: 'en', short: 'EN', name: 'English' }, { id: 'mn', short: 'МН', name: 'Монгол' }];
   function okLang(x) { return LANGS.some(function (l) { return l.id === x; }); }
   var lang = D.pickLang ? D.pickLang() : (store.get('sky-lang') || 'en');
   if (!okLang(lang) || (lang !== 'en' && lang !== 'mn' && !(D.tx && D.tx[lang]))) lang = 'en';
   function t(k) { return (D.t[lang] && D.t[lang][k]) || D.t.en[k] || k; }
-  function tx(x) { var d = D.tx && D.tx[lang]; return (d && typeof x === 'string' && d[x.trim()]) || x; }
+  function tx(x) {
+    if (typeof x !== 'string') return x;
+    var k = x.trim(), d = D.tx && D.tx[lang], m = D.site && D.site.tx && D.site.tx[lang];
+    return (d && d[k]) || (m && m[k]) || x;
+  }
   function L(o) {
     if (o == null) return '';
     if (typeof o === 'string') return o;

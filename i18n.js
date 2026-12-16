@@ -1,7 +1,8 @@
 /* Azure Skyland Mongolia — languages.
    English and Mongolian live in data.js (and in /admin). The other six load from i18n/<code>.js only when chosen:
-   each file holds translations in the same order as the English lists below. Anything missing (for example text
-   added later in /admin) falls back to English. */
+   each file holds translations in the same order as the English lists below, plus a map keyed by the English text
+   for content added later in /admin. Text the owner adds after that is translated in /admin (site.tx); anything still
+   missing falls back to English. */
 (function () {
   var D = window.SKY;
   D.langs = [
@@ -27,6 +28,11 @@
     I.plan.forEach(function (s, i) { if (p.plan && p.plan[i]) x[s] = p.plan[i]; });
     D.t[id] = t; D.tx[id] = x; if (p.months) D.months[id] = p.months;
   };
+  /* extra translations keyed by the English text itself (content added later in /admin); a lang file calls this after addLang */
+  D.addMap = function (id, m) {
+    var x = D.tx[id]; if (!x || !m) return;
+    Object.keys(m).forEach(function (k) { if (m[k]) x[k.trim()] = m[k]; });
+  };
   function ok(x) { return D.langs.some(function (l) { return l.id === x; }); }
   D.pickLang = function () {
     var l = null;
@@ -39,7 +45,7 @@
   D.loadLang = function (id, cb) {
     if (id === 'en' || id === 'mn' || !ok(id) || D.tx[id]) { cb(); return; }
     var done = false, fin = function () { if (!done) { done = true; cb(); } };
-    var s = document.createElement('script'); s.src = 'i18n/' + id + '.js?v=20261114f'; s.onload = fin; s.onerror = fin;
+    var s = document.createElement('script'); s.src = (D.i18nBase || '') + 'i18n/' + id + '.js?v=20261217a'; s.onload = fin; s.onerror = fin;
     setTimeout(fin, 5000); document.head.appendChild(s);
   };
 })();

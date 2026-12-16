@@ -77,6 +77,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azure);b
 .chk{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink)}
 .chk input{width:18px;height:18px;accent-color:var(--azure)}
 .hint{font-size:12px;color:var(--ink2);margin:0}
+.txbar{margin:0 0 18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.txbar .btn{min-height:34px}
 .warnbox{background:#FFF4E5;border:1px solid #F3C98B;color:#7A3E00;border-radius:12px;padding:10px 14px;font-size:14px}
 
 /* price */
@@ -251,6 +252,7 @@ dialog::backdrop{background:rgba(19,26,39,.45)}
   </div></header>
 
   <main>
+    <div class="warnbox txbar" id="txBar" role="status" hidden></div>
     <section data-view="tours">
       <h2>Аяллууд</h2>
       <p class="lead">Аяллаа сонгоод засаарай. "Хадгалах" дармагц сайтын аяллын хэсэг, газрын зураг, захиалгын форм бүгд шинэчлэгдэнэ.</p>
@@ -373,7 +375,8 @@ dialog::backdrop{background:rgba(19,26,39,.45)}
 
 <div class="toast" id="toast" hidden role="status"></div>
 
-<script src="../data.js?v=20261114f"></script>
+<script src="../data.js?v=20261217a"></script>
+<script src="../i18n.js?v=20261217a"></script>
 <script src="../map.js"></script>
 <script>
 (function () {
@@ -470,6 +473,7 @@ dialog::backdrop{background:rgba(19,26,39,.45)}
         S.styles = by.styles ? clone(by.styles.data) : clone(D.styles);
         S.dirty = {};
         S.cur = 0; renderTours(); renderPlaces(); renderGallery();
+        txBar();
         var cur = $('.tab[aria-selected=true]'); if (cur && cur.dataset.tab !== 'tours') cur.click();
         setStatus(by.tours ? 'Сүүлд хадгалсан: ' + new Date(by.tours.updated_at).toLocaleString('mn-MN') : 'Одоогийн сайтын мэдээлэл ачааллаа');
       });
@@ -1000,10 +1004,85 @@ dialog::backdrop{background:rgba(19,26,39,.45)}
     if (S.dirty.destinations && badD.length) { btn.disabled = false; setStatus('Хадгалаагүй өөрчлөлттэй', true); toast('Очих газар бүрт зураг, нэр, газрын зургийн цэг хэрэгтэй.', true); return; }
     jobs.reduce(function (p, job) { return p.then(function (r) { if (r && !r.ok) return r; return job(); }); }, Promise.resolve(null))
       .then(function (r) {
-        if (r && r.ok) { S.dirty = {}; setStatus('Хадгаллаа · ' + new Date().toLocaleTimeString('mn-MN')); toast('Хадгаллаа. Сайт дээр шууд харагдана.'); }
+        if (r && r.ok) { S.dirty = {}; setStatus('Хадгаллаа · ' + new Date().toLocaleTimeString('mn-MN')); toast('Хадгаллаа. Сайт дээр шууд харагдана.'); txBar(); }
         else { btn.disabled = false; setStatus('Хадгалж чадсангүй', true); toast('Хадгалж чадсангүй: ' + ((r && r.error) || 'сүлжээ'), true); }
       }).catch(function () { btn.disabled = false; setStatus('Хадгалж чадсангүй', true); toast('Сервертэй холбогдож чадсангүй.', true); });
   };
+  /* ---------- the six other languages ----------
+     The site shows Russian, Chinese, Korean, Japanese, German and Spanish from translation tables keyed by the English text:
+     the i18n files (written by Nomad Web Studio) and site.tx, which this page fills with Chrome's built-in translator. */
+  var TXL = [['ru', 'Орос'], ['zh', 'Хятад'], ['ko', 'Солонгос'], ['ja', 'Япон'], ['de', 'Герман'], ['es', 'Испани']];
+  D.i18nBase = '../';
+  var txReady = null;
+  function txLoad() {
+    if (!txReady) txReady = Promise.all(TXL.map(function (l) { return new Promise(function (res) { if (D.loadLang) D.loadLang(l[0], res); else res(); }); }));
+    return txReady;
+  }
+  function txStrings() {
+    var out = {};
+    function add(s) { if (typeof s === 'string' && s.trim() && /\p{L}/u.test(s) && !/^https?:\/\//.test(s.trim())) out[s.trim()] = 1; }
+    function walk(o) {
+      if (Array.isArray(o)) { o.forEach(walk); return; }
+      if (!o || typeof o !== 'object') return;
+      if (o.en != null) (Array.isArray(o.en) ? o.en : [o.en]).forEach(add);
+      Object.keys(o).forEach(function (k) { if (k !== 'en' && k !== 'mn' && k !== 'tx') walk(o[k]); });
+    }
+    [S.tours, S.dest, S.places, S.journeys, S.gallery, S.hero, S.styles, S.site].forEach(walk);
+    return Object.keys(out);
+  }
+  function txMissing() {
+    var tx = (S.site && S.site.tx) || {}, list = txStrings(), miss = {};
+    TXL.forEach(function (l) { var st = (D.tx && D.tx[l[0]]) || {}, dy = tx[l[0]] || {}; miss[l[0]] = list.filter(function (s) { return !st[s] && !dy[s]; }); });
+    return miss;
+  }
+  function txCan() { return typeof self.Translator !== 'undefined' && typeof self.Translator.create === 'function'; }
+  function txBar() {
+    if (!S.tours) return;
+    txLoad().then(function () {
+      var miss = txMissing(), n = 0; TXL.forEach(function (l) { n = Math.max(n, miss[l[0]].length); });
+      var bar = $('#txBar');
+      if (!n) { bar.hidden = true; bar.innerHTML = ''; return; }
+      bar.hidden = false;
+      bar.innerHTML = '<span><b>' + n + ' текст бусад 6 хэлээр орчуулагдаагүй байна.</b> Орос, хятад, солонгос, япон, герман, испани хэлээр сайтад англиар харагдана.</span>' +
+        (txCan() ? '<button type="button" class="btn sm pri" id="txGo">6 хэлээр орчуулах</button><span id="txMsg"></span>'
+                 : '<span>Орчуулахын тулд энэ хуудсыг <b>компьютер дээрх Google Chrome</b>-оор нээгээд «6 хэлээр орчуулах» товчийг дарна уу.</span>');
+      var go = $('#txGo'); if (go) go.onclick = txRun;
+    });
+  }
+  function txRun() {
+    if (isDirty()) { toast('Эхлээд «Хадгалах» дарж өөрчлөлтөө хадгална уу.', true); return; }
+    var go = $('#txGo'), miss = txMissing(), tx = S.site.tx = S.site.tx || {}, need = TXL.filter(function (l) { return miss[l[0]].length; });
+    var total = 0, done = 0; need.forEach(function (l) { total += miss[l[0]].length; });
+    function say(t) { var m = $('#txMsg'); if (m) m.textContent = t; }
+    if (go) go.disabled = true;
+    // start every translator inside the click, so Chrome may download the language models
+    var makers = need.map(function (l) {
+      return Translator.create({ sourceLanguage: 'en', targetLanguage: l[0], monitor: function (m) { m.addEventListener('downloadprogress', function (e) { say(l[1] + ' хэлний загвар татаж байна… ' + Math.round((e.loaded || 0) * 100) + '%'); }); } });
+    });
+    say('Бэлдэж байна…');
+    need.reduce(function (p, l, i) {
+      return p.then(function () { return makers[i]; }).then(function (tr) {
+        var id = l[0]; tx[id] = tx[id] || {};
+        return miss[id].reduce(function (q, s) {
+          return q.then(function () {
+            return Promise.all(s.split('\n').map(function (ln) { return ln.trim() ? tr.translate(ln) : Promise.resolve(ln); }))
+              .then(function (out) { tx[id][s] = out.join('\n'); done++; say('Орчуулж байна… ' + done + '/' + total); });
+          });
+        }, Promise.resolve()).then(function () { if (tr.destroy) tr.destroy(); });
+      });
+    }, Promise.resolve()).then(function () {
+      var keep = {}; txStrings().forEach(function (s) { keep[s] = 1; });
+      Object.keys(tx).forEach(function (id) { Object.keys(tx[id]).forEach(function (s) { if (!keep[s]) delete tx[id][s]; }); });
+      say('Хадгалж байна…');
+      return api('save', { key: 'site', data: S.site });
+    }).then(function (j) {
+      if (j && j.ok) { toast('Орчуулга хадгалагдлаа. Сайт 8 хэлээр харагдана.'); txBar(); }
+      else { toast('Орчуулгыг хадгалж чадсангүй: ' + ((j && j.error) || 'сүлжээ'), true); if (go) go.disabled = false; say(''); }
+    }).catch(function (e) {
+      toast('Орчуулж чадсангүй: ' + ((e && e.message) || e) + '. Компьютер дээрх Google Chrome-оор дахин оролдоно уу.', true); if (go) go.disabled = false; say('');
+    });
+  }
+
   document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (!$('#saveBtn').disabled) $('#saveBtn').click(); } });
 
   /* ---------- sign in with an e-mailed code ---------- */
