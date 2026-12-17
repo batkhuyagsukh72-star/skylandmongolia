@@ -1069,10 +1069,19 @@ dialog::backdrop{background:rgba(19,26,39,.45)}
         (txCan() ? '<button type="button" class="btn sm pri" id="txGo">6 хэлээр орчуулах</button><span id="txMsg"></span>'
                  : '<span>Орчуулахын тулд энэ хуудсыг <b>компьютер дээрх Google Chrome</b>-оор нээгээд «6 хэлээр орчуулах» товчийг дарна уу.</span>');
       var go = $('#txGo'); if (go) go.onclick = txRun;
+      /* once Chrome has the six language models (after the first click), translate on its own after every save */
+      if (txCan() && !txBusy && typeof Translator.availability === 'function') {
+        Promise.all(TXL.filter(function (l) { return miss[l[0]].length; }).map(function (l) {
+          return Translator.availability({ sourceLanguage: 'en', targetLanguage: l[0] }).catch(function () { return 'no'; });
+        })).then(function (a) { if (a.length && a.every(function (x) { return x === 'available'; }) && !txBusy && !isDirty()) txRun(); });
+      }
     });
   }
+  var txBusy = false;
   function txRun() {
+    if (txBusy) return;
     if (isDirty()) { toast('Эхлээд «Хадгалах» дарж өөрчлөлтөө хадгална уу.', true); return; }
+    txBusy = true;
     var go = $('#txGo'), miss = txMissing(), tx = S.site.tx = S.site.tx || {}, need = TXL.filter(function (l) { return miss[l[0]].length; });
     var total = 0, done = 0; need.forEach(function (l) { total += miss[l[0]].length; });
     function say(t) { var m = $('#txMsg'); if (m) m.textContent = t; }
@@ -1098,9 +1107,11 @@ dialog::backdrop{background:rgba(19,26,39,.45)}
       say('Хадгалж байна…');
       return api('save', { key: 'site', data: S.site });
     }).then(function (j) {
+      txBusy = false;
       if (j && j.ok) { toast('Орчуулга хадгалагдлаа. Сайт 8 хэлээр харагдана.'); txBar(); }
       else { toast('Орчуулгыг хадгалж чадсангүй: ' + ((j && j.error) || 'сүлжээ'), true); if (go) go.disabled = false; say(''); }
     }).catch(function (e) {
+      txBusy = false;
       toast('Орчуулж чадсангүй: ' + ((e && e.message) || e) + '. Компьютер дээрх Google Chrome-оор дахин оролдоно уу.', true); if (go) go.disabled = false; say('');
     });
   }
