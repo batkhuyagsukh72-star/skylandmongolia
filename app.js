@@ -337,7 +337,7 @@ function skyBoot() {
       '<div class="rmap-ctl"><button class="rmap-zoom" type="button" hidden><svg><use href="#i-zin"/></svg><span></span></button>' +
       '<button class="rmap-replay" type="button" hidden><svg><use href="#i-play"/></svg>' + esc(t('rm.replay')) + '</button></div></div>' +
       '<ol class="rmap-stops">' + tr.route.map(function (r, i) {
-        if (r.id === 'ub') return '';
+        if (isTerm(tr.route, i)) return '';
         n++;
         return '<li><button type="button" data-i="' + i + '" aria-pressed="false"><b>' + n + '</b><span class="st"><span>' + esc(L(D.mapNames[r.id] || { en: r.id })) + '</span><small>' + esc(dayLbl(r.d)) + '</small></span></button></li>';
       }).join('') + '</ol></figure>';
@@ -350,6 +350,12 @@ function skyBoot() {
       segs.push('M' + p1.map(f1).join(' ') + 'C' + c1.map(f1).join(' ') + ',' + c2.map(f1).join(' ') + ',' + p2.map(f1).join(' '));
     }
     return segs;
+  }
+  /* the start of a route: Ulaanbaatar or any place the tour starts from (first stop without a day); the last stop is the
+     same point again when the tour ends where it started */
+  function isTerm(route, i) {
+    if (!route || !route.length || !(route[0].id === 'ub' || !route[0].d)) return route && route[i] && route[i].id === 'ub';
+    return i === 0 || (i === route.length - 1 && route[i].id === route[0].id) || route[i].id === 'ub';
   }
   function dayLbl(d) { return d ? t(/[–-]/.test(d) ? 'rm.days' : 'rm.day') + ' ' + d : ''; }
   function f1(v) { return Math.round(v * 10) / 10; }
@@ -401,9 +407,9 @@ function skyBoot() {
     h += '<g class="rm-car"><circle r="6"/></g>';
     var n = 0;
     stops.forEach(function (r, i) {
-      if (r.id === 'ub' && i > 0) return;
+      if (i > 0 && isTerm(stops, i)) return;
       var name = L(D.mapNames[r.id] || { en: r.id });
-      if (r.id === 'ub') {
+      if (i === 0 && isTerm(stops, 0)) {
         h += '<g class="rm-pin rm-ub" data-i="0"><g class="rm-pop"><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)"/>' +
           '<text class="rm-lbl"><tspan class="rm-n">' + esc(name) + '</tspan><tspan class="rm-d" dy="14">' + esc(t('rm.start')) + '</tspan></text></g></g>';
         return;
@@ -415,7 +421,7 @@ function skyBoot() {
     });
     svg.innerHTML = h;
     var segEls = $$('.rm-seg', svg), track = $('.rm-track', svg), car = $('.rm-car', svg), pins = $$('.rm-pin', svg), rgs = $$('.rm-rg', svg), oths = $$('.rm-oth', svg);
-    var carPt = M.ub, curCard = -1, sel = -1, flying = false, pinByIdx = {};
+    var carPt = pts[0], curCard = -1, sel = -1, flying = false, pinByIdx = {};
     pins.forEach(function (g) { pinByIdx[g.dataset.i] = g; });
     rgs.forEach(function (g) { var bb = $('text', g).getBBox(); g.dataset.hw = f1(bb.width / 2); });
     segEls.forEach(function (el) { var L0 = el.getTotalLength(); el.dataset.len = L0; el.style.strokeDasharray = L0 + ' ' + L0; el.style.strokeDashoffset = L0; });
@@ -481,7 +487,7 @@ function skyBoot() {
     }
     /* the card works with or without a photo, so every stop answers a tap */
     function showCard(i) {
-      var r = stops[i]; if (!r || r.id === 'ub') { hideCard(); return; }
+      var r = stops[i]; if (!r || isTerm(stops, i)) { hideCard(); return; }
       var im = $('img', card);
       if (r.img) { im.hidden = false; im.src = imgUrl(r.img); card.classList.remove('noimg'); } else { im.hidden = true; im.removeAttribute('src'); card.classList.add('noimg'); }
       $('small', card).textContent = dayLbl(r.d); $('b', card).textContent = L(D.mapNames[r.id] || { en: r.id });
@@ -490,7 +496,7 @@ function skyBoot() {
     function hideCard() { curCard = -1; card.classList.remove('on'); mark(sel); }
     var lr = layout(route, false), le = mob ? lr : layout(full, true);
     function startState() {
-      cam.x = full.x; cam.y = full.y; cam.s = full.s; carPt = M.ub; sel = -1;
+      cam.x = full.x; cam.y = full.y; cam.s = full.s; carPt = pts[0]; sel = -1;
       applyLayout(lr); svg.classList.remove('lbl-off'); svg.classList.remove('oth-on');
       segEls.forEach(function (el) { el.style.strokeDashoffset = el.dataset.len; });
       pins.forEach(function (g) { g.classList.remove('on'); }); car.style.opacity = 0; hideCard();

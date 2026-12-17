@@ -610,13 +610,24 @@ dialog::backdrop{background:rgba(19,26,39,.45)}
     return '<div class="sec"><div class="sec-h"><h3>Өдрийн хөтөлбөр</h3><p>Өдөр бүрийн гарчиг, тайлбар, хоол, хоноглолт, зураг.</p></div>' + days +
       '<p style="margin:0"><button class="btn sm" id="dAdd">+ Өдөр нэмэх</button></p></div>';
   }
+  /* same rule as the site: the first stop without a day (or Ulaanbaatar) is where the tour starts, and the last stop is
+     where it ends when it is the same place again */
+  function isTerm(route, i) {
+    if (!route || !route.length || !(route[0].id === 'ub' || !route[0].d)) return route && route[i] && route[i].id === 'ub';
+    return i === 0 || (i === route.length - 1 && route[i].id === route[0].id) || route[i].id === 'ub';
+  }
   function routeSec(t) {
     var opts = S.places.slice().sort(function (a, b) { return (a.mn || a.en).localeCompare(b.mn || b.en); });
-    var n = 0;
-    var stops = (t.route || []).map(function (s, i) {
-      var ub = s.id === 'ub'; if (!ub) n++;
-      return '<div class="stop"><span class="n' + (ub ? ' ub' : '') + '">' + (ub ? 'УБ' : n) + '</span>' +
-        '<select class="s-place" data-sp="' + i + '" aria-label="Газар"><option value="ub"' + (ub ? ' selected' : '') + '>Улаанбаатар (эхлэх, дуусах)</option>' +
+    var n = 0, r = t.route || [], st = r.length && isTerm(r, 0) ? r[0].id : 'ub';
+    var startSel = '<label class="f" style="max-width:420px"><span class="l">Аялал эхлэх, дуусах газар</span><select id="sStart">' +
+      '<option value="ub"' + (st === 'ub' ? ' selected' : '') + '>Улаанбаатар</option>' +
+      opts.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === st ? ' selected' : '') + '>' + esc(p.mn || p.en) + '</option>'; }).join('') +
+      '</select><span class="hint">Мөрөн, Өлгий, Даланзадгад зэрэг газраас эхэлдэг аялалд энд сонгоно. Жагсаалтад байхгүй бол «Газрын зургийн цэгүүд» хэсэгт нэмнэ.</span></label>';
+    var stops = r.map(function (s, i) {
+      var term = isTerm(r, i), ub = s.id === 'ub'; if (!term) n++;
+      var badge = term ? (i === 0 ? 'Эхлэх' : (i === r.length - 1 ? 'Дуусах' : 'УБ')) : n;
+      return '<div class="stop"><span class="n' + (term ? ' ub' : '') + '">' + badge + '</span>' +
+        '<select class="s-place" data-sp="' + i + '" aria-label="Газар"><option value="ub"' + (ub ? ' selected' : '') + '>Улаанбаатар</option>' +
           opts.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === s.id ? ' selected' : '') + '>' + esc(p.mn || p.en) + '</option>'; }).join('') +
           (!ub && !placeById(s.id) ? '<option selected value="' + esc(s.id) + '">' + esc(s.id) + ' (олдсонгүй)</option>' : '') + '</select>' +
         '<input class="s-days" type="text" data-sd="' + i + '" value="' + esc(s.d || '') + '" placeholder="Өдөр: 3 эсвэл 4–5" aria-label="Өдөр">' +
@@ -627,16 +638,16 @@ dialog::backdrop{background:rgba(19,26,39,.45)}
     }).join('');
     return '<div class="sec"><div class="sec-h"><h3>Маршрут</h3><p>Газрын зураг, 3D нислэг энэ дарааллаар зурагдана. Ихэвчлэн Улаанбаатараас эхэлж Улаанбаатарт дуусна. Зурагтай зогсоол дээр нислэгийн үеэр карт гарна. Жагсаалтад байхгүй газрыг "Газрууд" хэсэгт нэмнэ.</p></div>' +
       '<div class="rmap-wrap"><svg viewBox="0 0 1000 520" id="tmap" role="img" aria-label="Маршрутын урьдчилсан харагдац"></svg></div>' +
-      '<div style="display:grid;gap:8px">' + stops + '</div>' +
+      startSel + '<div style="display:grid;gap:8px">' + stops + '</div>' +
       '<p style="margin:0"><button class="btn sm" id="sAdd">+ Зогсоол нэмэх</button></p></div>';
   }
   function routeSvg(t) {
     var pts = (t.route || []).map(function (s) { var p = s.id === 'ub' ? M.ub : (placeById(s.id) ? proj(placeById(s.id).lat, placeById(s.id).lon) : null); return p; }).filter(Boolean);
     var line = pts.length > 1 ? '<polyline points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" opacity=".9"/><polyline points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" fill="none" stroke="#2C6CA6" stroke-width="2.6" stroke-linejoin="round"/>' : '';
-    var n = 0, dots = (t.route || []).map(function (s, i) {
-      if (s.id === 'ub' && i > 0) return '';
+    var rt = t.route || [], n = 0, dots = rt.map(function (s, i) {
+      if (i > 0 && isTerm(rt, i)) return '';
       var p = s.id === 'ub' ? M.ub : (placeById(s.id) ? proj(placeById(s.id).lat, placeById(s.id).lon) : null); if (!p) return '';
-      if (s.id === 'ub') return '<rect x="' + (p[0] - 6) + '" y="' + (p[1] - 6) + '" width="12" height="12" transform="rotate(45 ' + p[0] + ' ' + p[1] + ')" fill="#fff" stroke="#131A27" stroke-width="2"/>';
+      if (i === 0 && isTerm(rt, 0)) return '<rect x="' + (p[0] - 6) + '" y="' + (p[1] - 6) + '" width="12" height="12" transform="rotate(45 ' + p[0] + ' ' + p[1] + ')" fill="#fff" stroke="#131A27" stroke-width="2"/>';
       n++;
       return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="9" fill="#131A27" stroke="#fff" stroke-width="2"/><text x="' + p[0] + '" y="' + (p[1] + 3.5) + '" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" font-family="Manrope,sans-serif">' + n + '</text>' +
         '<text x="' + (p[0] + 13) + '" y="' + (p[1] + 4) + '" font-size="12" font-weight="700" fill="#131A27" stroke="#fff" stroke-width="3" paint-order="stroke" font-family="Manrope,sans-serif">' + esc(pname(s.id)) + '</text>';
@@ -693,7 +704,18 @@ dialog::backdrop{background:rgba(19,26,39,.45)}
     $$('[data-sup]', ed).forEach(function (b) { b.onclick = function () { move(t.route, +b.dataset.sup, -1); markDirty('tours'); renderEditor(); }; });
     $$('[data-sdn]', ed).forEach(function (b) { b.onclick = function () { move(t.route, +b.dataset.sdn, 1); markDirty('tours'); renderEditor(); }; });
     $$('[data-sdel]', ed).forEach(function (b) { b.onclick = function () { t.route.splice(+b.dataset.sdel, 1); markDirty('tours'); renderEditor(); }; });
-    $('#sAdd', ed).onclick = function () { var last = t.route[t.route.length - 1]; var ins = last && last.id === 'ub' ? t.route.length - 1 : t.route.length; t.route.splice(ins, 0, { id: S.places[0].id, d: '' }); markDirty('tours'); renderEditor(); };
+    $('#sAdd', ed).onclick = function () { var ins = t.route.length > 1 && isTerm(t.route, t.route.length - 1) ? t.route.length - 1 : t.route.length; t.route.splice(ins, 0, { id: S.places[0].id, d: '' }); markDirty('tours'); renderEditor(); };
+    var sStart = $('#sStart', ed);
+    if (sStart) sStart.onchange = function () {
+      var r = t.route = t.route || [], v = sStart.value, old = r.length && isTerm(r, 0) ? r[0].id : null;
+      if (old === null) { r.unshift({ id: v }); r.push({ id: v, d: String(t.days || '') }); }
+      else {
+        var last = r[r.length - 1];
+        r[0].id = v; delete r[0].d;
+        if (r.length > 1 && last.id === old) last.id = v; else r.push({ id: v, d: String(t.days || '') });
+      }
+      markDirty('tours'); renderEditor();
+    };
     $$('[data-list]', ed).forEach(function (el) { el.addEventListener('input', function () { var k = el.dataset.list.split('.'); t[k[0]] = t[k[0]] || { en: [], mn: [] }; t[k[0]][k[1]] = el.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean); markDirty('tours'); }); });
     $('#delTour', ed).onclick = function () {
       confirmBar('"' + (t.name.mn || t.name.en) + '" аяллыг устгах уу?', function () { S.tours.splice(S.cur, 1); S.cur = Math.max(0, S.cur - 1); markDirty('tours'); renderTours(); });
