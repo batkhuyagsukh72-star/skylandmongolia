@@ -210,6 +210,19 @@ function skyBoot() {
   });
 
   /* ---------- styles tiles ---------- */
+  /* ---------- Travel guide cards (pages.json is written by tools/build-pages.mjs) ---------- */
+  var PG = null;
+  function pgHref(p, l) { l = l || lang; return (l === 'en' ? '/' : '/' + l + '/') + p; }
+  function renderGuide() {
+    $$('[data-pg]').forEach(function (a) { a.href = pgHref(a.dataset.pg); });
+    var ul = $('#gdCards'); if (!ul || !PG) return;
+    ul.innerHTML = (PG.guide || []).slice(0, 5).map(function (x) {
+      var l2 = x.title && x.title[lang] ? lang : 'en';
+      return '<li><a href="' + esc(pgHref('guide/' + x.slug + '/', l2)) + '"><span class="gd-img"><img src="' + esc(/^https?:/.test(x.img) ? x.img : '/' + String(x.img || '').replace(/^\/+/, '')) + '" alt="" loading="lazy" decoding="async" width="800" height="1000"></span><span class="gd-t">' + esc((x.title && x.title[l2]) || '') + '</span></a></li>';
+    }).join('');
+  }
+  if (window.fetch) fetch('pages.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { PG = j; renderGuide(); } }).catch(function () {});
+
   function renderTiles() {
     $('#tiles').innerHTML = D.styles.map(function (s, i) {
       return '<a class="tile" href="#plan" data-style="' + i + '"><img src="' + esc(imgUrl(s.img)) + '" alt="" width="1400" height="788" loading="lazy" decoding="async"><span class="tile-label">' + L(s) + '</span></a>';
@@ -320,7 +333,8 @@ function skyBoot() {
   $('#dt-plan').addEventListener('click', function (e) { e.preventDefault(); if (!inTrip(dlg.dataset.id)) toggle(dlg.dataset.id); closeDetail(); setTimeout(function () { goTo('#plan'); }, 80); });
 
   /* ---------- real tours, day by day ---------- */
-  var tourSel = D.tours[0].id;
+  /* ?tour=<id> (links from the Travel guide pages) opens that tour */
+  var tourSel = (function () { var q = null; try { q = new URLSearchParams(location.search).get('tour'); } catch (e) {} return D.tours.some(function (x) { return x.id === q; }) ? q : D.tours[0].id; })();
   function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   /* ---------- tour route map: a real map of Mongolia; the camera flies in to the route and back out ---------- */
   var MK = M.proj[0] * 180 / Math.PI;
@@ -1141,7 +1155,7 @@ function skyBoot() {
     $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
     var cc = $('#carCta'); if (cc && !cc._b) { cc._b = 1; cc.addEventListener('click', function () { var ps = $('#p-style'); if (ps) ps.value = t('car.style'); }); }
     langUI();
-    renderHero(); renderTabs(); renderCards(); renderJourneys(); renderTours(); jmLang(); renderReels(); renderGallery(); renderReviews(); renderAbout(); renderTiles(); fillSelects(); syncTrip();
+    renderHero(); renderTabs(); renderCards(); renderJourneys(); renderTours(); jmLang(); renderReels(); renderGallery(); renderReviews(); renderAbout(); renderTiles(); renderGuide(); fillSelects(); syncTrip();
     if (!lbx.hidden) lbxShow(lbxAt);
     if (!first) { splitWord(); if (window.ScrollTrigger) { ScrollTrigger.refresh(); } }
   }
@@ -1205,7 +1219,11 @@ function skyBoot() {
     var timeout = new Promise(function (res) { setTimeout(res, 6000); });
     return Promise.race([Promise.all(jobs), timeout]);
   }
-  function finishLoader() { root.classList.add('loaded'); if (loaderEl && loaderEl.parentNode) loaderEl.parentNode.removeChild(loaderEl); document.body.style.overflow = ''; }
+  function finishLoader() {
+    root.classList.add('loaded'); if (loaderEl && loaderEl.parentNode) loaderEl.parentNode.removeChild(loaderEl); document.body.style.overflow = '';
+    /* links like /?tour=gobi7#tours from the guide pages: scroll there once the page is ready */
+    if (!finishLoader.done && location.hash.length > 1 && /^#[a-z][\w-]*$/i.test(location.hash) && $(location.hash)) { finishLoader.done = 1; setTimeout(function () { goTo(location.hash); }, 150); }
+  }
   function simpleLoader() {
     if (!loaderEl) return;
     var bar = $('.loader-bar', loaderEl); $('.loader-in', loaderEl).style.opacity = '1';
@@ -1391,7 +1409,7 @@ function skyBoot() {
   if (!base || !window.fetch || !M.proj) { boot(); return; }
   var timer = setTimeout(boot, cached ? 900 : 2500);
   var get = function (path) { return fetch(base + '/rest/v1/' + path, { headers: { apikey: c.apiKey } }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
-  Promise.all([get('content?select=key,data,updated_at'), get('reviews?select=name,country,rating,body,tour,photos,avatar&order=created_at.desc&limit=60').then(function (x) { return x || get('reviews?select=name,country,rating,body&order=created_at.desc&limit=60'); })])
+  Promise.all([get('content?select=key,data,updated_at&key=not.in.(blog,guide,faq)'), get('reviews?select=name,country,rating,body,tour,photos,avatar&order=created_at.desc&limit=60').then(function (x) { return x || get('reviews?select=name,country,rating,body&order=created_at.desc&limit=60'); })])
     .then(function (res) {
       var rows = res[0]; if (!rows && !res[1]) return;
       rows = (rows || []).concat(res[1] ? [{ key: 'reviews', data: res[1] }] : []);

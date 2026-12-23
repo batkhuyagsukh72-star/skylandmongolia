@@ -7,7 +7,9 @@ const PASS = Deno.env.get("ADMIN_PASSWORD") ?? "";
 const SB_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const BUCKET = "tour-photos";
-const KEYS = ["tours", "places", "gallery", "site", "hero", "destinations", "journeys", "styles"];
+const KEYS = ["tours", "places", "gallery", "site", "hero", "destinations", "journeys", "styles", "blog", "guide", "faq"];
+/* the Travel guide, Blog and FAQ hold long texts in eight languages, so they may be bigger than the other keys */
+const BIG: Record<string, number> = { blog: 4_000_000, guide: 4_000_000, faq: 1_500_000 };
 const RESEND = Deno.env.get("RESEND_API_KEY") ?? "";
 const ADMIN_EMAILS = (Deno.env.get("ADMIN_EMAILS") || "skylandmongolia@gmail.com").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
 const FROM = "Azure Skyland Mongolia <hello@skylandmongolia.com>";
@@ -108,7 +110,32 @@ function validList(d: unknown, what: string, need: string[]) {
   for (const x of d as Record<string, unknown>[]) { if (!x || typeof x !== "object") return "bad " + what; for (const k of need) if (!x[k]) return what + ": every item needs " + k; }
   return "";
 }
+function validPosts(d: unknown, what: string) {
+  if (!Array.isArray(d) || d.length > 300) return what + " must be a list of up to 300";
+  const slugs = new Set<string>();
+  for (const x of d as Record<string, unknown>[]) {
+    if (!x || typeof x !== "object") return "bad " + what;
+    if (typeof x.slug !== "string" || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(x.slug) || x.slug.length > 90) return what + ": every page needs a web address of a–z, 0–9 and -";
+    if (slugs.has(x.slug)) return what + ": web address used twice: " + x.slug;
+    slugs.add(x.slug);
+    const t = x.title as Record<string, unknown> | undefined;
+    if (!t || typeof t !== "object" || typeof t.en !== "string" || !t.en.trim()) return what + ": " + x.slug + " needs an English title";
+  }
+  return "";
+}
+function validFaq(d: unknown) {
+  if (!Array.isArray(d) || d.length > 300) return "faq must be a list of up to 300";
+  for (const x of d as Record<string, unknown>[]) {
+    if (!x || typeof x !== "object") return "bad question";
+    const q = x.q as Record<string, unknown> | undefined;
+    if (!q || typeof q !== "object" || typeof q.en !== "string") return "every question needs English text";
+  }
+  return "";
+}
 function validate(key: string, d: unknown) {
+  if (key === "blog") return validPosts(d, "blog");
+  if (key === "guide") return validPosts(d, "guide");
+  if (key === "faq") return validFaq(d);
   if (key === "tours") return validTours(d);
   if (key === "places") return validPlaces(d);
   if (key === "gallery") return validGallery(d);
@@ -233,7 +260,7 @@ Deno.serve(async (req) => {
     if (!KEYS.includes(key)) return json({ ok: false, error: "bad key" }, 400, origin);
     const err = validate(key, b.data);
     if (err) return json({ ok: false, error: err }, 400, origin);
-    if (JSON.stringify(b.data).length > 900_000) return json({ ok: false, error: "too large" }, 413, origin);
+    if (JSON.stringify(b.data).length > (BIG[key] ?? 900_000)) return json({ ok: false, error: "too large" }, 413, origin);
     const old = await db(`content?select=data&key=eq.${key}`);
     const prev = old.ok ? await old.json() : [];
     if (prev.length) await db("content_history", { method: "POST", body: JSON.stringify({ key, data: prev[0].data, note: String(b.note ?? "").slice(0, 120) }), headers: { Prefer: "return=minimal" } });

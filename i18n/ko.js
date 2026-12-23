@@ -290,3 +290,5 @@ window.SKY.addMap('ko', {
 "Ügii Lake": "우기 호수",
 "Orkhon Valley & Central Mongolia 🇲🇳": "오르혼 계곡과 몽골 중부 🇲🇳"
 });
+/* Travel guide, Blog and FAQ links (Nomad Web Studio, Dec 2026) */
+(function (t) { if (!t) return; var m = {"nav.guide": "여행 가이드", "nav.blog": "블로그", "nav.faq": "자주 묻는 질문", "gd.title": "떠나기 전에 몽골을 알아 두세요", "gd.lead": "지역, 계절, 유목민의 풍습을 저희 여행을 운전하고 안내하는 사람들이 설명합니다.", "gd.all": "여행 가이드 전체 보기", "gd.faq": "자주 묻는 질문"}; for (var k in m) t[k] = m[k]; })(window.SKY.t && window.SKY.t['ko']);

@@ -290,3 +290,5 @@ window.SKY.addMap('ru', {
 "Ügii Lake": "Озеро Угий-Нуур",
 "Orkhon Valley & Central Mongolia 🇲🇳": "Долина Орхона и Центральная Монголия 🇲🇳"
 });
+/* Travel guide, Blog and FAQ links (Nomad Web Studio, Dec 2026) */
+(function (t) { if (!t) return; var m = {"nav.guide": "Путеводитель", "nav.blog": "Блог", "nav.faq": "Вопросы и ответы", "gd.title": "Узнайте Монголию до поездки", "gd.lead": "Регионы, сезоны и обычаи кочевников — от людей, которые водят и сопровождают наши поездки.", "gd.all": "Весь путеводитель", "gd.faq": "Вопросы и ответы"}; for (var k in m) t[k] = m[k]; })(window.SKY.t && window.SKY.t['ru']);

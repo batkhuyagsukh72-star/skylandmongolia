@@ -290,3 +290,5 @@ window.SKY.addMap('es', {
 "Ügii Lake": "Lago Ügii",
 "Orkhon Valley & Central Mongolia 🇲🇳": "Valle del Orkhon y Mongolia central 🇲🇳"
 });
+/* Travel guide, Blog and FAQ links (Nomad Web Studio, Dec 2026) */
+(function (t) { if (!t) return; var m = {"nav.guide": "Guía de viaje", "nav.blog": "Blog", "nav.faq": "Preguntas frecuentes", "gd.title": "Conozca Mongolia antes de ir", "gd.lead": "Regiones, estaciones y costumbres nómadas, explicadas por quienes conducen y guían nuestros viajes.", "gd.all": "Toda la guía de viaje", "gd.faq": "Preguntas frecuentes"}; for (var k in m) t[k] = m[k]; })(window.SKY.t && window.SKY.t['es']);

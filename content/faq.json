@@ -1,0 +1,278 @@
+[
+ {
+  "id": "visa",
+  "q": {
+   "en": "Do I need a visa to visit Mongolia?",
+   "mn": "Монголд ирэхэд виз хэрэгтэй юу?",
+   "ru": "Нужна ли виза в Монголию?",
+   "zh": "去蒙古需要签证吗？",
+   "ko": "몽골에 가려면 비자가 필요한가요?",
+   "ja": "モンゴルに行くのにビザは必要ですか？",
+   "de": "Brauche ich ein Visum für die Mongolei?",
+   "es": "¿Necesito visado para viajar a Mongolia?"
+  },
+  "a": {
+   "en": "It depends on your passport. Citizens of the United States can stay up to 90 days without a visa, and citizens of many other countries can visit without one for up to 30 days. Since 2023 Mongolia has also run a temporary visa exemption for citizens of 34 countries, including most of the European Union, Australia and Canada; check whether it covers your travel dates.\n\nMost other nationalities can apply online for a tourist e-visa at [evisa.mn](https://evisa.mn), usually processed within three working days. Rules change, so check the website of the [Immigration Agency of Mongolia](https://immigration.gov.mn) before you book flights, or ask us.",
+   "mn": "Энэ нь таны паспортоос хамаарна. АНУ-ын иргэд визгүйгээр 90 хүртэл хоног, бусад олон улсын иргэд 30 хүртэл хоног зорчих боломжтой. Мөн 2023 оноос хойш Монгол Улс Европын холбооны ихэнх орон, Австрали, Канад зэрэг 34 улсын иргэдийг визээс түр чөлөөлсөн; энэ нь таны аялах хугацаанд хүчинтэй эсэхийг шалгаарай.\n\nБусад ихэнх улсын иргэд [evisa.mn](https://evisa.mn) сайтаар жуулчны цахим визэд хүсэлт гаргадаг, ихэвчлэн гурван ажлын өдөрт шийдвэрлэдэг. Журам өөрчлөгддөг тул онгоцны билет авахаасаа өмнө [Иргэншил, харьяатын ерөнхий газрын](https://immigration.gov.mn) сайтаас шалгах эсвэл биднээс асуугаарай.",
+   "ru": "Это зависит от паспорта. Граждане США могут находиться в стране без визы до 90 дней, граждане многих других стран — до 30 дней. Кроме того, с 2023 года в Монголии действует временное освобождение от виз для граждан 34 стран, включая большую часть Евросоюза, Австралию и Канаду; проверьте, распространяется ли оно на даты вашей поездки.\n\nГраждане большинства других стран могут оформить туристическую электронную визу на сайте [evisa.mn](https://evisa.mn), обычно её рассматривают за три рабочих дня. Правила меняются, поэтому перед покупкой билетов проверьте сайт [Иммиграционного агентства Монголии](https://immigration.gov.mn) или спросите нас. Граждане России на момент публикации могут въезжать без визы на срок до 30 дней.",
+   "zh": "这取决于您的护照。美国公民可以免签停留最多90天，许多其他国家的公民可以免签停留最多30天。此外，自2023年起，蒙古还对包括大部分欧盟国家、澳大利亚和加拿大在内的34个国家的公民实行临时免签；请确认它是否覆盖您的出行日期。\n\n其他大多数国家的公民可以在 [evisa.mn](https://evisa.mn) 在线申请旅游电子签证，通常在三个工作日内办理完毕。规定会变化，请在订机票前查看 [蒙古国移民局](https://immigration.gov.mn) 网站，或向我们咨询。",
+   "ko": "여권에 따라 다릅니다. 미국 국민은 무비자로 최대 90일, 다른 많은 나라 국민은 최대 30일까지 머물 수 있습니다. 또한 몽골은 2023년부터 유럽연합 대부분 국가, 호주, 캐나다 등 34개국 국민에게 임시 무비자를 시행해 왔습니다. 여행 날짜에 적용되는지 확인하세요. 한국 국민도 최근 몇 년간 관광 목적의 무비자 입국이 허용되어 왔지만, 연장 여부와 체류 기간은 출발 전에 꼭 확인하세요.\n\n그 밖의 대부분 국가 국민은 [evisa.mn](https://evisa.mn)에서 관광 전자비자를 온라인으로 신청할 수 있으며, 보통 영업일 기준 3일 안에 처리됩니다. 규정이 바뀌므로 항공권을 사기 전에 [몽골 이민청](https://immigration.gov.mn) 웹사이트를 확인하거나 저희에게 문의하세요.",
+   "ja": "パスポートによって異なります。アメリカ国民はビザなしで最大90日、ほかの多くの国の国民は最大30日まで滞在できます。日本国籍の方は観光目的なら最大30日までビザなしで入国できます。さらにモンゴルは2023年から、EU加盟国の大半、オーストラリア、カナダなど34か国の国民に一時的なビザ免除を実施してきました。旅行日程に適用されるか確認してください。\n\nそれ以外の多くの国の方は [evisa.mn](https://evisa.mn) で観光用の電子ビザをオンライン申請でき、通常3営業日以内に処理されます。規則は変わることがあるので、航空券を買う前に [モンゴル入国管理庁](https://immigration.gov.mn) のサイトを確認するか、私たちにお尋ねください。",
+   "de": "Das hängt von Ihrem Pass ab. US-Bürger können bis zu 90 Tage ohne Visum bleiben, Bürger vieler anderer Länder bis zu 30 Tage. Außerdem hat die Mongolei seit 2023 eine vorübergehende Visumbefreiung für Bürger von 34 Ländern, darunter die meisten EU-Staaten, Australien und Kanada; prüfen Sie, ob sie für Ihre Reisedaten gilt.\n\nDie meisten anderen Nationalitäten können online unter [evisa.mn](https://evisa.mn) ein touristisches E-Visum beantragen, das meist innerhalb von drei Werktagen bearbeitet wird. Die Regeln ändern sich, prüfen Sie daher vor der Flugbuchung die Website der [Einwanderungsbehörde der Mongolei](https://immigration.gov.mn) oder fragen Sie uns.",
+   "es": "Depende de su pasaporte. Los ciudadanos de Estados Unidos pueden quedarse hasta 90 días sin visado, y los de muchos otros países hasta 30 días. Además, desde 2023 Mongolia aplica una exención temporal de visado para ciudadanos de 34 países, entre ellos la mayor parte de la Unión Europea (incluida España), Australia y Canadá; compruebe si cubre las fechas de su viaje.\n\nLa mayoría de las demás nacionalidades pueden solicitar en línea un visado electrónico de turista en [evisa.mn](https://evisa.mn), que normalmente se tramita en tres días hábiles. Las normas cambian, así que antes de comprar los vuelos consulte la web de la [Agencia de Inmigración de Mongolia](https://immigration.gov.mn) o pregúntenos."
+  }
+ },
+ {
+  "id": "best-time",
+  "q": {
+   "en": "When is the best time to visit Mongolia?",
+   "mn": "Монголд аялахад хамгийн тохиромжтой үе хэзээ вэ?",
+   "ru": "Когда лучше ехать в Монголию?",
+   "zh": "什么时候去蒙古最好？",
+   "ko": "몽골 여행은 언제가 가장 좋나요?",
+   "ja": "モンゴル旅行のベストシーズンはいつですか？",
+   "de": "Wann ist die beste Reisezeit für die Mongolei?",
+   "es": "¿Cuál es la mejor época para viajar a Mongolia?"
+  },
+  "a": {
+   "en": "June to September is the main season, with warm days, green landscapes and every road and camp open. July has Naadam, the national festival (11–15 July). September is our favourite month: clear skies, autumn colours and fewer people. The eagle festivals in western Mongolia are held from mid-September to early October, and winter is for frozen Lake Khuvsgul and reindeer herders in the snow. Read our [season-by-season guide](blog:best-time-to-visit-mongolia).",
+   "mn": "6–9-р сар бол дулаан, ногоон, бүх зам, бааз ажилладаг гол улирал. 7-р сард үндэсний их баяр наадам (7-р сарын 11–15) болно. 9-р сар бол бидний хамгийн дуртай сар: тэнгэр цэлмэг, намрын өнгө, жуулчин цөөн. Баруун Монголын бүргэдийн баярууд 9-р сарын дундаас 10-р сарын эх хүртэл болж, өвөл мөсөн Хөвсгөл, цастай тайга дахь цаатан иргэдийн улирал. [Улирал бүрийн гарын авлага](blog:best-time-to-visit-mongolia)-г уншаарай.",
+   "ru": "Основной сезон — с июня по сентябрь: тёплые дни, зелёные пейзажи, открыты все дороги и лагеря. В июле проходит национальный праздник Наадам (11–15 июля). Сентябрь — наш любимый месяц: ясное небо, осенние краски и меньше людей. Фестивали беркутчи в Западной Монголии проходят с середины сентября до начала октября, а зима — время замёрзшего Хубсугула и оленеводов в снегу. Читайте наш [гид по сезонам](blog:best-time-to-visit-mongolia).",
+   "zh": "六月到九月是旅游旺季，白天温暖，景色翠绿，所有道路和营地都开放。七月有全国节日那达慕（7月11日至15日）。九月是我们最喜欢的月份：天空晴朗，秋色斑斓，游客更少。蒙古西部的猎鹰节在九月中旬到十月初举行，冬季则可以看冰封的库苏古尔湖和雪中的驯鹿牧民。请阅读我们的 [四季旅行指南](blog:best-time-to-visit-mongolia)。",
+   "ko": "6월부터 9월까지가 성수기로, 낮이 따뜻하고 풍경이 푸르며 모든 도로와 캠프가 열립니다. 7월에는 국가 축제 나담(7월 11~15일)이 열립니다. 9월은 저희가 가장 좋아하는 달로, 하늘이 맑고 가을빛이 들며 사람이 적습니다. 서부 몽골의 독수리 축제는 9월 중순부터 10월 초까지 열리고, 겨울은 얼어붙은 홉스골과 눈 속의 순록 유목민을 보는 계절입니다. [계절별 가이드](blog:best-time-to-visit-mongolia)를 읽어 보세요.",
+   "ja": "6月から9月がメインシーズンで、日中は暖かく、景色は緑で、すべての道路とキャンプが開いています。7月には国民的祭典ナーダム（7月11〜15日）があります。9月は私たちが一番好きな月で、空が澄み、秋の色に染まり、人も少なくなります。西モンゴルのイーグルフェスティバルは9月中旬から10月初めに開かれ、冬は凍ったフブスグル湖と雪の中のトナカイ遊牧民の季節です。[季節ごとのガイド](blog:best-time-to-visit-mongolia) をお読みください。",
+   "de": "Juni bis September ist die Hauptsaison, mit warmen Tagen, grüner Landschaft und allen Straßen und Camps geöffnet. Im Juli findet das Nationalfest Naadam statt (11.–15. Juli). Der September ist unser Lieblingsmonat: klarer Himmel, Herbstfarben und weniger Menschen. Die Adlerfeste in der Westmongolei finden von Mitte September bis Anfang Oktober statt, und der Winter ist die Zeit für den gefrorenen Khuvsgul-See und Rentiernomaden im Schnee. Lesen Sie unseren [Leitfaden durch die Jahreszeiten](blog:best-time-to-visit-mongolia).",
+   "es": "De junio a septiembre es la temporada principal, con días cálidos, paisajes verdes y todas las carreteras y campamentos abiertos. En julio se celebra la fiesta nacional del Naadam (11–15 de julio). Septiembre es nuestro mes favorito: cielos despejados, colores de otoño y menos gente. Los festivales del águila del oeste de Mongolia se celebran de mediados de septiembre a principios de octubre, y el invierno es la época del lago Khuvsgul helado y de los pastores de renos en la nieve. Lea nuestra [guía estación por estación](blog:best-time-to-visit-mongolia)."
+  }
+ },
+ {
+  "id": "safety",
+  "q": {
+   "en": "Is Mongolia safe for travellers?",
+   "mn": "Монголд аялахад аюулгүй юу?",
+   "ru": "Безопасно ли путешествовать по Монголии?",
+   "zh": "去蒙古旅行安全吗？",
+   "ko": "몽골은 여행하기 안전한가요?",
+   "ja": "モンゴルの旅は安全ですか？",
+   "de": "Ist die Mongolei ein sicheres Reiseland?",
+   "es": "¿Es Mongolia un país seguro para viajar?"
+  },
+  "a": {
+   "en": "Yes. Mongolia is a peaceful country and people are welcoming to visitors. The main risks are the ones nature brings: long drives on rough tracks, sudden weather changes and great distances from hospitals. That is why we travel with experienced Mongolian drivers and guides who know the routes, and why we recommend travel insurance that covers medical evacuation. In Ulaanbaatar, take the usual care with your belongings in crowded places.",
+   "mn": "Тийм. Монгол бол амар тайван улс, хүмүүс нь зочдод найрсаг. Гол эрсдэл байгалиас ирдэг: тэгш бус замаар удаан явах, цаг агаарын гэнэтийн өөрчлөлт, эмнэлгээс хол зай. Тиймээс бид замаа сайн мэддэг туршлагатай монгол жолооч, хөтөчтэй аялж, эмнэлгийн яаралтай тээврийг хамарсан аяллын даатгал хийлгэхийг зөвлөдөг. Улаанбаатарт хүн ихтэй газар эд зүйлдээ болгоомжтой байгаарай.",
+   "ru": "Да. Монголия — мирная страна, а люди радушны к гостям. Главные риски связаны с природой: долгие переезды по плохим дорогам, резкая смена погоды и большие расстояния до больниц. Поэтому мы ездим с опытными монгольскими водителями и гидами, которые знают маршруты, и советуем страховку с покрытием медицинской эвакуации. В Улан-Баторе соблюдайте обычную осторожность с вещами в людных местах.",
+   "zh": "安全。蒙古是一个和平的国家，人们热情好客。主要的风险来自大自然：在崎岖道路上长途行车、天气突变以及离医院很远。因此我们与熟悉路线、经验丰富的蒙古司机和导游同行，并建议您购买包含医疗转运的旅行保险。在乌兰巴托人多的地方，请像平常一样看管好随身物品。",
+   "ko": "네. 몽골은 평화로운 나라이고 사람들은 손님을 반깁니다. 주된 위험은 자연에서 옵니다. 험한 길을 오래 달리는 것, 갑작스러운 날씨 변화, 병원과의 먼 거리입니다. 그래서 저희는 길을 잘 아는 경험 많은 몽골인 기사와 가이드와 함께 다니며, 의료 후송이 보장되는 여행자 보험을 권합니다. 울란바토르의 붐비는 곳에서는 소지품을 평소처럼 조심하세요.",
+   "ja": "はい。モンゴルは平和な国で、人々は旅行者を温かく迎えてくれます。主なリスクは自然からくるもので、悪路での長距離移動、急な天候の変化、病院までの遠い距離です。そのため私たちは、道を熟知した経験豊富なモンゴル人ドライバーとガイドとともに旅をし、医療搬送をカバーする海外旅行保険への加入をおすすめしています。ウランバートルの人混みでは、ふだんどおり持ち物に気をつけてください。",
+   "de": "Ja. Die Mongolei ist ein friedliches Land, und die Menschen heißen Besucher willkommen. Die wichtigsten Risiken kommen von der Natur: lange Fahrten auf holprigen Pisten, plötzliche Wetterwechsel und große Entfernungen zu Krankenhäusern. Deshalb reisen wir mit erfahrenen mongolischen Fahrern und Guides, die die Routen kennen, und empfehlen eine Reiseversicherung mit medizinischem Rücktransport. In Ulaanbaatar achten Sie an belebten Orten wie gewohnt auf Ihre Sachen.",
+   "es": "Sí. Mongolia es un país pacífico y la gente recibe bien a los visitantes. Los principales riesgos vienen de la naturaleza: largos trayectos por pistas difíciles, cambios bruscos de tiempo y grandes distancias hasta los hospitales. Por eso viajamos con conductores y guías mongoles con experiencia que conocen las rutas, y recomendamos un seguro de viaje que cubra la evacuación médica. En Ulán Bator, tenga el cuidado habitual con sus pertenencias en lugares concurridos."
+  }
+ },
+ {
+  "id": "private",
+  "q": {
+   "en": "Are your tours private? Can I change the route?",
+   "mn": "Таны аяллууд хувийн уу? Маршрутаа өөрчилж болох уу?",
+   "ru": "Ваши туры индивидуальные? Можно изменить маршрут?",
+   "zh": "你们的线路是私人团吗？可以改路线吗？",
+   "ko": "투어는 프라이빗인가요? 일정을 바꿀 수 있나요?",
+   "ja": "ツアーはプライベートですか？ルートは変更できますか？",
+   "de": "Sind Ihre Reisen privat? Kann ich die Route ändern?",
+   "es": "¿Sus viajes son privados? ¿Puedo cambiar la ruta?"
+  },
+  "a": {
+   "en": "Yes. All our trips are private: just you and your travel companions, with your own driver and guide. You can travel on the dates you choose, and any route can be shortened, extended or combined with another. The price per person goes down as your group gets bigger. If none of our tours fits, [tell us what you would like](home:plan) and we will plan a route for you. We also rent 4×4 SUVs, with a driver or for self-drive.",
+   "mn": "Тийм. Бидний бүх аялал хувийн: зөвхөн та болон хамт аялагчид, өөрийн жолооч, хөтөчтэй. Хүссэн огноондоо аялж, ямар ч маршрутыг богиносгох, уртасгах, өөр маршруттай хослуулах боломжтой. Бүлэг томрох тусам нэг хүний үнэ буурна. Манай аяллаас тохирох нь олдохгүй бол [хүссэн аяллаа бичээрэй](home:plan), бид маршрут гаргаж өгнө. Мөн 4×4 жийп машиныг жолоочтой эсвэл өөрөө жолоодох нөхцөлөөр түрээслүүлдэг.",
+   "ru": "Да. Все наши поездки индивидуальные: только вы и ваши спутники, со своим водителем и гидом. Можно ехать в выбранные вами даты, а любой маршрут можно сократить, продлить или совместить с другим. Чем больше группа, тем ниже цена на человека. Если ни один тур не подходит, [напишите, чего бы вам хотелось](home:plan), и мы составим маршрут. Мы также сдаём в аренду внедорожники 4×4 — с водителем или без.",
+   "zh": "是的。我们的所有行程都是私人团：只有您和同行的人，配有专属司机和导游。您可以在自己选择的日期出行，任何路线都可以缩短、延长或与其他路线组合。团队人数越多，人均价格越低。如果没有合适的线路，[告诉我们您的想法](home:plan)，我们会为您规划路线。我们还出租四驱SUV，可配司机，也可自驾。",
+   "ko": "네. 저희 여행은 모두 프라이빗입니다. 일행만 함께하며 전용 기사와 가이드가 동행합니다. 원하는 날짜에 떠날 수 있고, 어떤 일정이든 줄이거나 늘리거나 다른 일정과 합칠 수 있습니다. 인원이 많을수록 1인당 가격이 내려갑니다. 맞는 투어가 없다면 [원하는 여행을 알려 주세요](home:plan). 일정을 짜 드립니다. 4×4 SUV도 기사 포함 또는 셀프 드라이브로 렌트해 드립니다.",
+   "ja": "はい。私たちの旅はすべてプライベートで、あなたと同行者だけに専属のドライバーとガイドがつきます。好きな日程で出発でき、どのルートも短くしたり、延ばしたり、ほかのルートと組み合わせたりできます。人数が多いほど1人あたりの料金は下がります。合うツアーがなければ [ご希望をお聞かせください](home:plan)。ルートを作成します。4WDのSUVもドライバー付き、またはセルフドライブでレンタルしています。",
+   "de": "Ja. Alle unsere Reisen sind privat: nur Sie und Ihre Mitreisenden, mit eigenem Fahrer und Guide. Sie reisen zu Ihren Wunschterminen, und jede Route lässt sich kürzen, verlängern oder mit einer anderen kombinieren. Je größer die Gruppe, desto niedriger der Preis pro Person. Wenn keine unserer Reisen passt, [beschreiben Sie uns Ihre Wunschreise](home:plan), und wir planen eine Route für Sie. Außerdem vermieten wir 4×4-SUVs, mit Fahrer oder zum Selbstfahren.",
+   "es": "Sí. Todos nuestros viajes son privados: solo usted y sus acompañantes, con su propio conductor y guía. Puede viajar en las fechas que elija, y cualquier ruta se puede acortar, alargar o combinar con otra. El precio por persona baja a medida que el grupo es más grande. Si ninguno de nuestros viajes encaja, [cuéntenos lo que le gustaría](home:plan) y le prepararemos una ruta. También alquilamos todoterrenos 4×4, con conductor o para conducir usted mismo."
+  }
+ },
+ {
+  "id": "booking",
+  "q": {
+   "en": "How do I book, and how do I pay?",
+   "mn": "Яаж захиалах, яаж төлөх вэ?",
+   "ru": "Как забронировать и как оплатить?",
+   "zh": "怎么预订，怎么付款？",
+   "ko": "예약과 결제는 어떻게 하나요?",
+   "ja": "予約と支払いはどうすればいいですか？",
+   "de": "Wie buche ich und wie bezahle ich?",
+   "es": "¿Cómo reservo y cómo pago?"
+  },
+  "a": {
+   "en": "Choose a tour on our website, or describe your own trip, and send us a request with your dates and group size. We reply with a confirmed plan and price. A 10% deposit confirms your tour. The rest can be paid before the tour starts or when you arrive in Mongolia. Payment is by international bank transfer, and we send the details with your confirmation. You can also reach us on WhatsApp or by email.",
+   "mn": "Манай сайтаас аялал сонгох эсвэл өөрийн аяллаа тайлбарлаад огноо, хүний тоогоо бичиж хүсэлт илгээгээрэй. Бид баталгаат төлөвлөгөө, үнийг хариу илгээнэ. Нийт үнийн 10% урьдчилгаагаар аялал баталгаажна. Үлдэгдлийг аялал эхлэхээс өмнө эсвэл Монголд ирэхдээ төлж болно. Олон улсын банкны шилжүүлгээр төлөх бөгөөд дансны мэдээллийг баталгаажуулах үед илгээнэ. WhatsApp эсвэл имэйлээр ч холбогдож болно.",
+   "ru": "Выберите тур на сайте или опишите свою поездку и отправьте заявку с датами и количеством путешественников. В ответ мы пришлём подтверждённый план и цену. Тур подтверждается предоплатой 10%. Остаток можно оплатить до начала тура или по приезде в Монголию. Оплата — международным банковским переводом, реквизиты мы присылаем вместе с подтверждением. С нами также можно связаться в WhatsApp или по почте.",
+   "zh": "在我们的网站上选择线路，或描述您自己的行程，然后发送包含日期和人数的申请。我们会回复确认后的行程和价格。支付总价10%的定金即可确认行程。余款可在出发前或抵达蒙古时支付。付款方式为国际银行转账，我们会在确认时发送账户信息。您也可以通过WhatsApp或电子邮件联系我们。",
+   "ko": "홈페이지에서 투어를 고르거나 원하는 여행을 적어 날짜와 인원과 함께 요청을 보내 주세요. 확정된 일정과 가격을 답장으로 보내 드립니다. 총액의 10% 예약금으로 투어가 확정됩니다. 잔금은 투어 시작 전이나 몽골 도착 시 결제할 수 있습니다. 결제는 해외 은행 송금으로 하며, 계좌 정보는 확정 안내와 함께 보내 드립니다. WhatsApp이나 이메일로도 연락하실 수 있습니다.",
+   "ja": "サイトでツアーを選ぶか、ご希望の旅を書いて、日程と人数を添えてリクエストを送ってください。確定したプランと料金をお返事します。総額の10%のデポジットでツアーが確定します。残金はツアー開始前、またはモンゴル到着時にお支払いいただけます。お支払いは国際銀行送金で、口座情報は確定のご案内と一緒にお送りします。WhatsAppやメールでもご連絡いただけます。",
+   "de": "Wählen Sie eine Reise auf unserer Website oder beschreiben Sie Ihre eigene, und senden Sie uns eine Anfrage mit Reisedaten und Gruppengröße. Wir antworten mit einem bestätigten Plan und Preis. Eine Anzahlung von 10 % bestätigt Ihre Reise. Den Rest können Sie vor Reisebeginn oder bei Ankunft in der Mongolei bezahlen. Die Zahlung erfolgt per internationaler Banküberweisung; die Bankdaten schicken wir mit der Bestätigung. Sie erreichen uns auch per WhatsApp oder E-Mail.",
+   "es": "Elija un viaje en nuestra web, o describa el suyo, y envíenos una solicitud con sus fechas y el número de viajeros. Le responderemos con un plan y un precio confirmados. Un depósito del 10 % confirma su viaje. El resto puede pagarse antes de empezar el viaje o al llegar a Mongolia. El pago se hace por transferencia bancaria internacional, y le enviamos los datos con la confirmación. También puede escribirnos por WhatsApp o por correo electrónico."
+  }
+ },
+ {
+  "id": "included",
+  "q": {
+   "en": "What is included in the tour price?",
+   "mn": "Аяллын үнэд юу багтсан бэ?",
+   "ru": "Что входит в стоимость тура?",
+   "zh": "线路价格包含什么？",
+   "ko": "투어 가격에는 무엇이 포함되나요?",
+   "ja": "ツアー料金には何が含まれますか？",
+   "de": "Was ist im Reisepreis enthalten?",
+   "es": "¿Qué incluye el precio del viaje?"
+  },
+  "a": {
+   "en": "Each tour page lists exactly what is included. On our classic tours this means the car, the driver and fuel, an English-speaking guide, three meals a day, drinking water, national park entrance fees, activities such as camel riding, and all accommodation during the tour. Not included are personal items, snacks and drinks other than water, alcohol and tips for the guide and driver. International flights, visas and travel insurance are arranged by you.",
+   "mn": "Аялал бүрийн хуудсанд юу багтсаныг яг тодорхой бичсэн. Манай сонгодог аялалд машин, жолооч, шатахуун, англи хэлтэй хөтөч, өдөрт гурван удаагийн хоол, ундны ус, байгалийн цогцолборт газрын хураамж, тэмээ унах зэрэг үйл ажиллагаа, аяллын үеийн бүх хоноглолт багтдаг. Хувийн хэрэглэл, уснаас бусад зууш, ундаа, согтууруулах ундаа, хөтөч, жолоочийн цайны мөнгө багтаагүй. Олон улсын нислэг, виз, аяллын даатгалыг та өөрөө зохицуулна.",
+   "ru": "На странице каждого тура точно указано, что в него входит. В наших классических турах это машина, водитель и топливо, англоговорящий гид, трёхразовое питание, питьевая вода, входные билеты в национальные парки, такие занятия, как катание на верблюдах, и всё проживание во время тура. Не входят личные вещи, перекусы и напитки, кроме воды, алкоголь и чаевые гиду и водителю. Международные перелёты, визы и страховку вы оформляете сами.",
+   "zh": "每条线路的页面都准确列出了包含的内容。在我们的经典线路中，包括车辆、司机和燃油、英语导游、一日三餐、饮用水、国家公园门票、骑骆驼等活动，以及行程中的全部住宿。不包括个人用品、饮用水以外的零食和饮料、酒类以及给导游和司机的小费。国际机票、签证和旅行保险由您自行安排。",
+   "ko": "각 투어 페이지에 포함 사항이 정확히 나와 있습니다. 대표 투어에는 차량, 기사, 연료, 영어 가이드, 하루 세 끼 식사, 생수, 국립공원 입장료, 낙타 타기 같은 활동, 투어 기간 전체 숙박이 포함됩니다. 개인 용품, 물 외의 간식과 음료, 주류, 가이드와 기사 팁은 포함되지 않습니다. 국제선 항공권, 비자, 여행자 보험은 직접 준비하셔야 합니다.",
+   "ja": "各ツアーのページに含まれるものを正確に記載しています。定番ツアーでは、車、ドライバー、燃料、英語ガイド、1日3食、飲み水、国立公園の入場料、ラクダ乗りなどのアクティビティ、ツアー中のすべての宿泊が含まれます。個人の日用品、水以外の軽食と飲み物、アルコール、ガイドとドライバーへのチップは含まれません。国際線の航空券、ビザ、海外旅行保険はご自身で手配してください。",
+   "de": "Auf jeder Reiseseite steht genau, was enthalten ist. Bei unseren klassischen Reisen sind das Fahrzeug, Fahrer und Treibstoff, ein englischsprachiger Guide, drei Mahlzeiten am Tag, Trinkwasser, Eintritte in Nationalparks, Aktivitäten wie Kamelreiten und alle Übernachtungen während der Reise. Nicht enthalten sind persönliche Artikel, Snacks und Getränke außer Wasser, Alkohol sowie Trinkgelder für Guide und Fahrer. Internationale Flüge, Visum und Reiseversicherung organisieren Sie selbst.",
+   "es": "Cada página de viaje indica exactamente lo que incluye. En nuestros viajes clásicos, eso significa el vehículo, el conductor y el combustible, un guía de habla inglesa, tres comidas al día, agua potable, las entradas a los parques nacionales, actividades como montar en camello y todo el alojamiento durante el viaje. No se incluyen los artículos personales, los tentempiés y bebidas distintos del agua, el alcohol ni las propinas para el guía y el conductor. Los vuelos internacionales, el visado y el seguro de viaje corren por su cuenta."
+  }
+ },
+ {
+  "id": "stay",
+  "q": {
+   "en": "Where will I sleep, and what are the toilets and showers like?",
+   "mn": "Хаана хонох вэ, жорлон, шүршүүр ямар байдаг вэ?",
+   "ru": "Где мы будем ночевать и какие там туалеты и душ?",
+   "zh": "住在哪里？厕所和淋浴条件如何？",
+   "ko": "어디서 묵나요? 화장실과 샤워 시설은 어떤가요?",
+   "ja": "どこに泊まりますか？トイレやシャワーはどんな感じですか？",
+   "de": "Wo übernachte ich, und wie sind Toiletten und Duschen?",
+   "es": "¿Dónde dormiré y cómo son los baños y las duchas?"
+  },
+  "a": {
+   "en": "Outside Ulaanbaatar you sleep in gers, the round felt tents of the nomads. In tourist ger camps you get real beds, a restaurant and shared bathrooms with toilets and showers, usually with hot water. With herding families you stay in their guest ger; the toilet is a simple outdoor pit and there may be no shower that night. Some routes also use guesthouses in small towns. Read more in our [travel tips](blog:mongolia-travel-tips).",
+   "mn": "Улаанбаатараас гадна нүүдэлчдийн дугуй эсгий гэрт хоноглоно. Жуулчны баазад жинхэнэ ор, ресторан, жорлон, ихэвчлэн халуун устай шүршүүр бүхий нийтийн ариун цэврийн өрөө бий. Малчин айлд тэдний зочны гэрт хонох бөгөөд жорлон нь гадаа энгийн нүхэн жорлон, тэр шөнө шүршүүр байхгүй байж магадгүй. Зарим маршрутад жижиг хотуудын зочид буудалд хоноглоно. Дэлгэрэнгүйг [аяллын зөвлөгөө](blog:mongolia-travel-tips)-өөс уншаарай.",
+   "ru": "За пределами Улан-Батора вы ночуете в юртах — круглых войлочных жилищах кочевников. В туристических лагерях есть настоящие кровати, ресторан и общие санузлы с туалетами и душем, обычно с горячей водой. У кочевых семей вы живёте в их гостевой юрте; туалет — простая выгребная яма на улице, и душа в эту ночь может не быть. На некоторых маршрутах есть ночёвки в гостевых домах небольших городов. Подробнее — в наших [советах для поездки](blog:mongolia-travel-tips).",
+   "zh": "在乌兰巴托以外，您将住在蒙古包——游牧民的圆形毡房。旅游蒙古包营地有正式的床、餐厅和带厕所及淋浴的公共卫浴，通常有热水。在牧民家，您住在他们的客用蒙古包里；厕所是户外的简易旱厕，当晚可能无法洗澡。部分路线也会住在小镇的旅馆。详情请看我们的 [旅行贴士](blog:mongolia-travel-tips)。",
+   "ko": "울란바토르 밖에서는 유목민의 둥근 펠트 천막인 게르에서 묵습니다. 관광 게르 캠프에는 제대로 된 침대, 식당, 화장실과 샤워실이 있는 공용 욕실이 있으며 보통 온수가 나옵니다. 유목민 가족의 집에서는 손님용 게르에 묵는데, 화장실은 바깥의 간단한 재래식이고 그날 밤 샤워를 못 할 수도 있습니다. 일부 일정에서는 작은 마을의 게스트하우스에서 묵습니다. 자세한 내용은 [여행 팁](blog:mongolia-travel-tips)을 보세요.",
+   "ja": "ウランバートルの外では、遊牧民の丸いフェルトのテント、ゲルに泊まります。観光ゲルキャンプには、きちんとしたベッド、レストラン、トイレとシャワーのある共同バスルームがあり、たいていお湯が出ます。遊牧民の家では客用ゲルに泊まり、トイレは屋外の簡素なくみ取り式で、その夜はシャワーがないこともあります。一部のルートでは小さな町のゲストハウスにも泊まります。詳しくは [旅行のコツ](blog:mongolia-travel-tips) をご覧ください。",
+   "de": "Außerhalb von Ulaanbaatar schlafen Sie in Jurten, den runden Filzzelten der Nomaden. In touristischen Jurtencamps gibt es richtige Betten, ein Restaurant und gemeinsame Bäder mit Toiletten und Duschen, meist mit warmem Wasser. Bei Hirtenfamilien wohnen Sie in deren Gästejurte; die Toilette ist eine einfache Grube draußen, und in dieser Nacht gibt es vielleicht keine Dusche. Auf manchen Routen übernachten Sie auch in Gästehäusern kleiner Orte. Mehr dazu in unseren [Reisetipps](blog:mongolia-travel-tips).",
+   "es": "Fuera de Ulán Bator duerme en gers, las tiendas redondas de fieltro de los nómadas. En los campamentos turísticos hay camas de verdad, restaurante y baños compartidos con inodoros y duchas, normalmente con agua caliente. Con las familias nómadas se aloja en su ger de invitados; el baño es una letrina sencilla al aire libre y puede que esa noche no haya ducha. Algunas rutas incluyen también casas de huéspedes en pueblos pequeños. Más información en nuestros [consejos de viaje](blog:mongolia-travel-tips)."
+  }
+ },
+ {
+  "id": "packing",
+  "q": {
+   "en": "What should I pack for Mongolia?",
+   "mn": "Монгол руу юу авч явах вэ?",
+   "ru": "Что взять с собой в Монголию?",
+   "zh": "去蒙古要带什么？",
+   "ko": "몽골에 무엇을 챙겨 가야 하나요?",
+   "ja": "モンゴルには何を持っていけばいいですか？",
+   "de": "Was sollte ich für die Mongolei einpacken?",
+   "es": "¿Qué debo llevar a Mongolia?"
+  },
+  "a": {
+   "en": "Pack layers, because temperatures change a lot in a single day, even in summer: a warm fleece or down jacket, a windproof and waterproof layer, a hat and gloves for the evenings. Add sunglasses, strong sunscreen and a scarf for wind and dust. Bring comfortable walking shoes, a head torch, a power bank, wet wipes, a small towel and any personal medicines. A soft bag is easier to fit in the car than a hard suitcase.",
+   "mn": "Зун ч гэсэн нэг өдрийн дотор агаарын хэм их өөрчлөгддөг тул давхарлах хувцас аваарай: дулаан флийс эсвэл хөвөнтэй хүрэм, салхи, борооноос хамгаалах хүрэм, орой өмсөх малгай, бээлий. Нарны шил, сайн нарны тос, салхи шороонд зориулсан ороолт нэмээрэй. Эвтэйхэн алхах гутал, духны гэрэл, зөөврийн цэнэглэгч, нойтон салфетка, жижиг алчуур, хувийн эмээ авч яваарай. Хатуу чемоданаас зөөлөн цүнх машинд багтаахад амар.",
+   "ru": "Берите одежду слоями, потому что температура сильно меняется за один день, даже летом: тёплый флис или пуховик, ветро- и водозащитную куртку, шапку и перчатки на вечер. Добавьте солнцезащитные очки, крем с высоким фактором и шарф от ветра и пыли. Возьмите удобную обувь, налобный фонарь, пауэрбанк, влажные салфетки, небольшое полотенце и личные лекарства. Мягкую сумку проще уложить в машину, чем жёсткий чемодан.",
+   "zh": "请带可以叠穿的衣服，因为即使在夏天，一天之内的温差也很大：保暖抓绒衣或羽绒服、防风防水外套、晚上用的帽子和手套。另外带上太阳镜、高倍防晒霜和防风沙的围巾。请带舒适的步行鞋、头灯、充电宝、湿巾、小毛巾和个人药品。软包比硬壳行李箱更容易放进车里。",
+   "ko": "여름에도 하루 사이 기온 변화가 크니 겹쳐 입을 옷을 챙기세요. 따뜻한 플리스나 패딩, 방풍·방수 재킷, 저녁에 쓸 모자와 장갑. 선글라스, 강한 자외선 차단제, 바람과 먼지를 막을 스카프도 필요합니다. 편한 워킹화, 헤드랜턴, 보조배터리, 물티슈, 작은 수건, 개인 상비약을 가져오세요. 딱딱한 캐리어보다 부드러운 가방이 차에 싣기 편합니다.",
+   "ja": "夏でも一日の寒暖差が大きいので、重ね着できる服を持ってきてください。暖かいフリースかダウン、防風・防水ジャケット、夜用の帽子と手袋。サングラス、強い日焼け止め、風とほこりよけのスカーフも必要です。歩きやすい靴、ヘッドライト、モバイルバッテリー、ウェットティッシュ、小さなタオル、常備薬もお忘れなく。硬いスーツケースより柔らかいバッグのほうが車に積みやすいです。",
+   "de": "Packen Sie nach dem Zwiebelprinzip, denn die Temperaturen ändern sich an einem Tag stark, auch im Sommer: eine warme Fleece- oder Daunenjacke, eine wind- und wasserdichte Jacke, Mütze und Handschuhe für die Abende. Dazu Sonnenbrille, starke Sonnencreme und ein Tuch gegen Wind und Staub. Nehmen Sie bequeme Wanderschuhe, eine Stirnlampe, eine Powerbank, Feuchttücher, ein kleines Handtuch und Ihre persönlichen Medikamente mit. Eine weiche Reisetasche passt leichter ins Auto als ein harter Koffer.",
+   "es": "Lleve ropa por capas, porque la temperatura cambia mucho en un mismo día, incluso en verano: un forro polar o una chaqueta de plumas, una chaqueta cortavientos e impermeable, y gorro y guantes para las noches. Añada gafas de sol, protector solar fuerte y un pañuelo para el viento y el polvo. Traiga calzado cómodo para caminar, una linterna frontal, una batería externa, toallitas húmedas, una toalla pequeña y sus medicinas personales. Una bolsa blanda cabe mejor en el coche que una maleta rígida."
+  }
+ },
+ {
+  "id": "money",
+  "q": {
+   "en": "What currency is used? Can I pay by card?",
+   "mn": "Ямар мөнгөн тэмдэгт хэрэглэдэг вэ? Картаар төлж болох уу?",
+   "ru": "Какая валюта? Можно ли платить картой?",
+   "zh": "用什么货币？可以刷卡吗？",
+   "ko": "어떤 화폐를 쓰나요? 카드 결제가 되나요?",
+   "ja": "通貨は何ですか？カードは使えますか？",
+   "de": "Welche Währung gilt? Kann ich mit Karte zahlen?",
+   "es": "¿Qué moneda se usa? ¿Puedo pagar con tarjeta?"
+  },
+  "a": {
+   "en": "The currency is the Mongolian tögrög (MNT). In Ulaanbaatar, cards are accepted in most hotels, restaurants, supermarkets and shops. In the countryside you will need cash for snacks, souvenirs and small extras. ATMs are found in province centres, but it is easier to withdraw what you need in the city before you leave. US dollars and euros can be exchanged at banks and exchange offices in Ulaanbaatar.",
+   "mn": "Мөнгөн тэмдэгт нь Монгол төгрөг (MNT). Улаанбаатарт ихэнх зочид буудал, ресторан, супермаркет, дэлгүүрт карт авдаг. Хөдөө зууш, бэлэг дурсгал, жижиг зардалд бэлэн мөнгө хэрэгтэй. Аймгийн төвүүдэд АТМ бий ч хэрэгтэй мөнгөө хотоос гарахаасаа өмнө авбал амар. Ам.доллар, еврог Улаанбаатарын банк, валют солих цэгүүдэд сольж болно.",
+   "ru": "Валюта — монгольский тугрик (MNT). В Улан-Баторе карты принимают в большинстве отелей, ресторанов, супермаркетов и магазинов. В сельской местности понадобятся наличные на перекусы, сувениры и мелкие расходы. Банкоматы есть в центрах аймаков, но проще снять нужную сумму в городе перед выездом. Доллары США и евро можно обменять в банках и обменных пунктах Улан-Батора.",
+   "zh": "货币是蒙古图格里克（MNT）。在乌兰巴托，大多数酒店、餐厅、超市和商店都可以刷卡。在乡村，买零食、纪念品和小额开销需要现金。省会城市有自动取款机，但出城前在市里取好所需现金会更方便。美元和欧元可以在乌兰巴托的银行和兑换点兑换。",
+   "ko": "화폐는 몽골 투그릭(MNT)입니다. 울란바토르에서는 대부분의 호텔, 식당, 슈퍼마켓, 상점에서 카드를 받습니다. 시골에서는 간식, 기념품, 소소한 지출에 현금이 필요합니다. 지방 중심 도시에 ATM이 있지만 떠나기 전에 시내에서 필요한 돈을 찾아 두는 것이 편합니다. 미국 달러와 유로는 울란바토르의 은행과 환전소에서 바꿀 수 있습니다.",
+   "ja": "通貨はモンゴル・トゥグルグ（MNT）です。ウランバートルでは、ほとんどのホテル、レストラン、スーパー、お店でカードが使えます。地方では軽食、お土産、ちょっとした出費に現金が必要です。県の中心地にはATMがありますが、出発前に市内で必要な分を引き出しておくほうが楽です。米ドルやユーロはウランバートルの銀行や両替所で両替できます。",
+   "de": "Die Währung ist der mongolische Tögrög (MNT). In Ulaanbaatar werden Karten in den meisten Hotels, Restaurants, Supermärkten und Geschäften akzeptiert. Auf dem Land brauchen Sie Bargeld für Snacks, Souvenirs und kleine Ausgaben. In den Provinzhauptstädten gibt es Geldautomaten, einfacher ist es aber, das Nötige vor der Abfahrt in der Stadt abzuheben. US-Dollar und Euro lassen sich bei Banken und Wechselstuben in Ulaanbaatar tauschen.",
+   "es": "La moneda es el tugrik mongol (MNT). En Ulán Bator se aceptan tarjetas en la mayoría de hoteles, restaurantes, supermercados y tiendas. En el campo necesitará efectivo para tentempiés, recuerdos y pequeños gastos. Hay cajeros en las capitales de provincia, pero es más fácil sacar lo que necesite en la ciudad antes de salir. Los dólares estadounidenses y los euros se pueden cambiar en bancos y casas de cambio de Ulán Bator."
+  }
+ },
+ {
+  "id": "internet",
+  "q": {
+   "en": "Is there mobile signal and internet?",
+   "mn": "Утасны сүлжээ, интернэт байдаг уу?",
+   "ru": "Есть ли мобильная связь и интернет?",
+   "zh": "有手机信号和网络吗？",
+   "ko": "휴대폰 신호와 인터넷이 되나요?",
+   "ja": "携帯の電波やインターネットはありますか？",
+   "de": "Gibt es Mobilfunk und Internet?",
+   "es": "¿Hay cobertura móvil e internet?"
+  },
+  "a": {
+   "en": "In Ulaanbaatar and in towns, mobile internet is fast and cheap. A local SIM card with data is easy to buy, including at the airport. In the countryside, signal is good along main roads and near settlements, but there are long stretches with no coverage, and herding families often have no signal at all. Some ger camps have Wi-Fi. Download offline maps and tell family at home that you may be out of contact for a day or two.",
+   "mn": "Улаанбаатар болон хотуудад гар утасны интернэт хурдан, хямд. Дата бүхий монгол SIM карт, тэр дундаа нисэх онгоцны буудал дээр амархан авна. Хөдөө гол замын дагуу, суурин газрын ойролцоо сүлжээ сайн ч огт сүлжээгүй урт зам бий, малчин айлд ихэнхдээ сүлжээ байдаггүй. Зарим баазад Wi-Fi бий. Офлайн газрын зураг татаж, гэрийнхэндээ нэг хоёр хоног холбоогүй байж магадгүй гэж хэлээрэй.",
+   "ru": "В Улан-Баторе и городах мобильный интернет быстрый и недорогой. Местную SIM-карту с интернетом легко купить, в том числе в аэропорту. В сельской местности связь хорошая вдоль основных дорог и у населённых пунктов, но есть длинные участки без покрытия, а у кочевых семей сигнала часто нет совсем. В некоторых лагерях есть Wi-Fi. Скачайте офлайн-карты и предупредите близких, что можете быть без связи день-два.",
+   "zh": "在乌兰巴托和城镇，手机网络又快又便宜。带流量的当地电话卡很容易买到，包括在机场。在乡村，主要道路沿线和居民点附近信号良好，但有很长的路段没有覆盖，牧民家往往完全没有信号。有些营地有Wi-Fi。请下载离线地图，并告诉家人您可能会有一两天联系不上。",
+   "ko": "울란바토르와 도시에서는 모바일 인터넷이 빠르고 저렴합니다. 데이터가 포함된 현지 유심은 공항에서도 쉽게 살 수 있습니다. 시골에서는 주요 도로와 마을 근처에서 신호가 좋지만, 신호가 없는 긴 구간이 있고 유목민 가족의 집에는 신호가 아예 없는 경우가 많습니다. 일부 캠프에는 와이파이가 있습니다. 오프라인 지도를 받아 두고, 가족에게 하루이틀 연락이 안 될 수 있다고 알려 두세요.",
+   "ja": "ウランバートルや町では、モバイルインターネットが速くて安く使えます。データ通信付きの現地SIMカードは空港でも簡単に買えます。地方では主要道路沿いや集落の近くは電波が良好ですが、電波のない区間が長く続き、遊牧民の家ではまったく電波がないことも多いです。Wi-Fiのあるキャンプもあります。オフライン地図をダウンロードし、ご家族に1〜2日連絡が取れないかもしれないと伝えておきましょう。",
+   "de": "In Ulaanbaatar und in den Städten ist mobiles Internet schnell und günstig. Eine lokale SIM-Karte mit Daten ist leicht zu bekommen, auch am Flughafen. Auf dem Land ist der Empfang entlang der Hauptstraßen und in der Nähe von Siedlungen gut, aber es gibt lange Strecken ohne Netz, und Hirtenfamilien haben oft gar keinen Empfang. Manche Jurtencamps haben WLAN. Laden Sie Offline-Karten herunter und sagen Sie Ihrer Familie, dass Sie ein, zwei Tage nicht erreichbar sein könnten.",
+   "es": "En Ulán Bator y en las ciudades, internet móvil es rápido y barato. Una tarjeta SIM local con datos es fácil de comprar, también en el aeropuerto. En el campo la señal es buena a lo largo de las carreteras principales y cerca de los pueblos, pero hay tramos largos sin cobertura, y las familias nómadas a menudo no tienen señal. Algunos campamentos tienen wifi. Descargue mapas sin conexión y avise a su familia de que quizá esté incomunicado uno o dos días."
+  }
+ },
+ {
+  "id": "food",
+  "q": {
+   "en": "What is the food like? Can you cater for vegetarians?",
+   "mn": "Хоол ямар байдаг вэ? Цагаан хоолтонд тохируулж болох уу?",
+   "ru": "Какая там еда? Можно ли вегетарианское питание?",
+   "zh": "饮食怎么样？可以安排素食吗？",
+   "ko": "음식은 어떤가요? 채식도 가능한가요?",
+   "ja": "食事はどんな感じですか？ベジタリアン対応はできますか？",
+   "de": "Wie ist das Essen? Gibt es vegetarische Verpflegung?",
+   "es": "¿Cómo es la comida? ¿Pueden preparar comida vegetariana?"
+  },
+  "a": {
+   "en": "Mongolian food is hearty and based on meat and dairy: dumplings, noodle soups, rice dishes and, on special evenings, khorkhog, meat cooked with hot stones. Ger camps also serve salads and international dishes. Vegetarian meals, allergies and other dietary needs are possible if you tell us when you book, so we can plan the meals and bring the right food for days in remote areas.",
+   "mn": "Монгол хоол илчлэг, мах, цагаан идээнд тулгуурладаг: бууз, гурилтай шөл, будаатай хоол, онцгой орой халуун чулуугаар болгосон хорхог. Жуулчны баазуудад салат, олон улсын хоол бас гардаг. Цагаан хоол, харшил болон бусад хоолны хэрэгцээг захиалахдаа хэлбэл бид хоолоо төлөвлөж, алслагдсан газарт явах өдрүүдэд тохирох хүнс авч явна.",
+   "ru": "Монгольская кухня сытная, основанная на мясе и молочных продуктах: пельмени, супы с лапшой, блюда с рисом, а в особые вечера хорхог — мясо, приготовленное с раскалёнными камнями. В туристических лагерях подают также салаты и блюда международной кухни. Вегетарианское питание, аллергии и другие особенности питания учтём, если вы скажете о них при бронировании, — тогда мы спланируем меню и возьмём нужные продукты на дни в отдалённых местах.",
+   "zh": "蒙古菜丰盛，以肉类和奶制品为主：包子、面条汤、米饭类菜肴，特别的晚上还有用烧热的石头烹制的石烤肉。旅游营地也提供沙拉和国际菜肴。素食、过敏和其他饮食需求，只要在预订时告诉我们，我们就会提前安排餐食，并为前往偏远地区的日子备好合适的食物。",
+   "ko": "몽골 음식은 든든하며 고기와 유제품이 중심입니다. 만두, 국수 수프, 밥 요리, 특별한 저녁에는 달군 돌로 익힌 고기 요리 허르헉. 관광 캠프에서는 샐러드와 서양식 요리도 나옵니다. 채식, 알레르기, 그 밖의 식단은 예약할 때 알려 주시면 식사를 미리 계획하고 외진 곳으로 가는 날에 맞는 음식을 준비합니다.",
+   "ja": "モンゴル料理はボリュームがあり、肉と乳製品が中心です。餃子、麺入りスープ、ご飯料理、特別な夜には焼いた石で肉を調理するホルホグ。観光キャンプではサラダや各国料理も出ます。ベジタリアン、アレルギー、そのほかの食事制限は、予約時にお知らせいただければ献立を計画し、辺境へ向かう日に合った食材を用意します。",
+   "de": "Die mongolische Küche ist deftig und beruht auf Fleisch und Milchprodukten: Teigtaschen, Nudelsuppen, Reisgerichte und an besonderen Abenden Khorkhog, mit heißen Steinen gegartes Fleisch. In touristischen Camps gibt es auch Salate und internationale Gerichte. Vegetarische Mahlzeiten, Allergien und andere Ernährungswünsche sind möglich, wenn Sie uns bei der Buchung Bescheid geben – dann planen wir die Mahlzeiten und nehmen für die Tage in abgelegenen Gegenden die passenden Lebensmittel mit.",
+   "es": "La comida mongola es contundente y se basa en la carne y los lácteos: empanadillas, sopas de fideos, platos de arroz y, en noches especiales, khorkhog, carne cocinada con piedras calientes. Los campamentos turísticos sirven también ensaladas y platos internacionales. Las comidas vegetarianas, las alergias y otras necesidades son posibles si nos lo indica al reservar, para que planifiquemos las comidas y llevemos los alimentos adecuados en los días por zonas remotas."
+  }
+ },
+ {
+  "id": "getting-there",
+  "q": {
+   "en": "How do I get to Mongolia?",
+   "mn": "Монгол руу яаж ирэх вэ?",
+   "ru": "Как добраться до Монголии?",
+   "zh": "怎么去蒙古？",
+   "ko": "몽골에는 어떻게 가나요?",
+   "ja": "モンゴルへはどうやって行きますか？",
+   "de": "Wie komme ich in die Mongolei?",
+   "es": "¿Cómo se llega a Mongolia?"
+  },
+  "a": {
+   "en": "Most travellers fly into Chinggis Khaan International Airport, about an hour's drive south of Ulaanbaatar, with direct flights from cities such as Seoul, Beijing, Tokyo, Istanbul and Frankfurt (routes change by season). You can also arrive overland on the Trans-Mongolian railway from Beijing or from Russia. If you book a tour with us, send us your flight details and we will meet you at the airport.",
+   "mn": "Ихэнх аялагч Улаанбаатараас урагш нэг цаг орчим явах зайтай Чингис хаан олон улсын нисэх онгоцны буудалд буудаг. Сөүл, Бээжин, Токио, Истанбул, Франкфурт зэрэг хотоос шууд нислэгтэй (чиглэл улирлаас хамаарч өөрчлөгддөг). Мөн Бээжин эсвэл Оросоос Транс-Монголын төмөр замаар газраар ирж болно. Бидэнтэй аялал захиалсан бол нислэгийн мэдээллээ илгээгээрэй, бид онгоцны буудал дээр тосож авна.",
+   "ru": "Большинство путешественников прилетает в международный аэропорт Чингисхан, примерно в часе езды к югу от Улан-Батора. Есть прямые рейсы из таких городов, как Сеул, Пекин, Токио, Стамбул и Франкфурт (направления меняются по сезонам). Можно приехать и по суше — Трансмонгольской железной дорогой из Пекина или из России. Если вы бронируете тур у нас, пришлите данные рейса, и мы встретим вас в аэропорту.",
+   "zh": "大多数旅行者飞抵成吉思汗国际机场，机场位于乌兰巴托以南约一小时车程处，有来自首尔、北京、东京、伊斯坦布尔和法兰克福等城市的直飞航班（航线随季节变化）。您也可以从北京或俄罗斯乘坐蒙古纵贯铁路由陆路抵达。如果您通过我们预订线路，请把航班信息发给我们，我们会到机场接您。",
+   "ko": "대부분의 여행자는 울란바토르에서 남쪽으로 차로 약 한 시간 거리인 칭기즈칸 국제공항으로 들어옵니다. 서울, 베이징, 도쿄, 이스탄불, 프랑크푸르트 등에서 직항편이 있습니다(노선은 계절에 따라 바뀜). 베이징이나 러시아에서 몽골 횡단 철도를 타고 육로로 올 수도 있습니다. 저희 투어를 예약하셨다면 항공편 정보를 보내 주세요. 공항으로 마중 나갑니다.",
+   "ja": "ほとんどの旅行者は、ウランバートルから南へ車で約1時間のチンギス・ハーン国際空港に到着します。ソウル、北京、東京、イスタンブール、フランクフルトなどから直行便があります（路線は季節によって変わります）。北京やロシアからモンゴル縦貫鉄道で陸路で入ることもできます。私たちのツアーをご予約の方は、フライト情報をお送りいただければ空港までお迎えにあがります。",
+   "de": "Die meisten Reisenden landen am internationalen Flughafen Chinggis Khaan, etwa eine Autostunde südlich von Ulaanbaatar, mit Direktflügen aus Städten wie Seoul, Peking, Tokio, Istanbul und Frankfurt (die Verbindungen ändern sich je nach Saison). Sie können auch über Land mit der Transmongolischen Eisenbahn aus Peking oder aus Russland anreisen. Wenn Sie eine Reise bei uns buchen, schicken Sie uns Ihre Flugdaten, und wir holen Sie am Flughafen ab.",
+   "es": "La mayoría de los viajeros llega en avión al Aeropuerto Internacional Chinggis Khaan, a una hora en coche al sur de Ulán Bator, con vuelos directos desde ciudades como Seúl, Pekín, Tokio, Estambul y Fráncfort (las rutas cambian según la temporada). También puede llegar por tierra en el ferrocarril Transmongoliano desde Pekín o desde Rusia. Si reserva un viaje con nosotros, envíenos los datos de su vuelo y le recogeremos en el aeropuerto."
+  }
+ }
+]

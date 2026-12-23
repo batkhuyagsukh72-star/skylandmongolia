@@ -290,3 +290,5 @@ window.SKY.addMap('ja', {
 "Ügii Lake": "ウギー湖",
 "Orkhon Valley & Central Mongolia 🇲🇳": "オルホン渓谷と中央モンゴル 🇲🇳"
 });
+/* Travel guide, Blog and FAQ links (Nomad Web Studio, Dec 2026) */
+(function (t) { if (!t) return; var m = {"nav.guide": "旅行ガイド", "nav.blog": "ブログ", "nav.faq": "よくある質問", "gd.title": "出発前にモンゴルを知る", "gd.lead": "地域、季節、遊牧民の習慣を、私たちのツアーを運転し案内するスタッフが紹介します。", "gd.all": "旅行ガイドをすべて見る", "gd.faq": "よくある質問"}; for (var k in m) t[k] = m[k]; })(window.SKY.t && window.SKY.t['ja']);

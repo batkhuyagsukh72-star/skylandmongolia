@@ -290,3 +290,6 @@ window.SKY.addMap('de', {
 "Ügii Lake": "Ügii-See",
 "Orkhon Valley & Central Mongolia 🇲🇳": "Orchon-Tal und Zentralmongolei 🇲🇳"
 });
+/* Travel guide, Blog and FAQ links (Nomad Web Studio, Dec 2026) */
+(function (t) { if (!t) return; var m = {"nav.guide": "Reiseführer", "nav.blog": "Blog", "nav.faq": "FAQ", "gd.title": "Die Mongolei vor der Reise kennenlernen", "gd.lead": "Regionen, Jahreszeiten und Bräuche der Nomaden, erklärt von den Menschen, die unsere Reisen fahren und führen.", "gd.all": "Zum ganzen Reiseführer", "gd.faq": "Fragen und Antworten"}; for (var k in m) t[k] = m[k]; })(window.SKY.t && window.SKY.t['de']);
+window.SKY.addMap('de', { "Eagle Hunter's Tour": 'Adlerjäger-Reise' });

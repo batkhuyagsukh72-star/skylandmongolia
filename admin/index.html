@@ -150,6 +150,22 @@ dialog::backdrop{background:rgba(19,26,39,.45)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
 .toast.bad{background:var(--bad)}
 .empty{color:var(--ink2);padding:24px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+.pseg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.pseg .btn[aria-pressed="true"],.lpills button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lpills{display:flex;gap:6px;flex-wrap:wrap}
+.lpills button{min-height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:12.5px}
+.lpills button i{font-style:normal;margin-left:4px;color:var(--ok)}
+.lpills button.miss i{color:var(--warn)}
+.f textarea.pbody{min-height:460px;font-size:15px;line-height:1.6}
+.pcover{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pcover img{width:150px;height:110px;object-fit:cover;border-radius:10px;background:var(--sand)}
+.mdhelp{font-size:12.5px;color:var(--ink2);line-height:1.6;margin:0}
+.mdhelp code{background:var(--sand);padding:0 5px;border-radius:4px}
+.fq{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.fq-h{display:flex;gap:8px;align-items:center}
+.fq-h b{flex:1;font-size:13px;color:var(--ink2)}
+.count{font-size:12px;color:var(--ink2);font-weight:500}
+.count.over{color:var(--warn)}
 
 /* generic list editor */
 .le{display:grid;gap:12px}
@@ -236,6 +252,7 @@ dialog::backdrop{background:rgba(19,26,39,.45)}
       <button class="tab" role="tab" data-tab="hero" aria-selected="false">Нүүр зураг</button>
       <button class="tab" role="tab" data-tab="sections" aria-selected="false">Хэсгийн зургууд</button>
       <button class="tab" role="tab" data-tab="dest" aria-selected="false">Очих газрууд</button>
+      <button class="tab" role="tab" data-tab="posts" aria-selected="false">Блог, гарын авлага, FAQ</button>
       <button class="tab" role="tab" data-tab="gallery" aria-selected="false">Зураг, бичлэг</button>
       <button class="tab" role="tab" data-tab="reviews" aria-selected="false">Сэтгэгдэл <span class="tag" id="rvCount" hidden></span></button>
       <button class="tab" role="tab" data-tab="about" aria-selected="false">Бидний тухай, хаяг</button>
@@ -288,6 +305,18 @@ dialog::backdrop{background:rgba(19,26,39,.45)}
       <h2 style="margin-top:36px">Санал болгох маршрутууд</h2>
       <p class="lead">"Онцлох аяллууд" хэсгийн том зургууд. Зурган дээр дарахад сонгосон газрууд аялагчийн маршрутад нэмэгдэнэ.</p>
       <div class="le" id="jrnEd"></div>
+    </section>
+
+    <section data-view="posts" hidden>
+      <h2>Блог, аяллын гарын авлага, түгээмэл асуулт</h2>
+      <p class="lead">Нийтлэл бүр Google-д олдох тусдаа хуудас болно (жишээ нь skylandmongolia.com/blog/…). «Хадгалах» дарснаас хойш <b>1 цагийн дотор</b> сайт дээр гарна. Англи, монголоор бичээд «6 хэлээр орчуулах» товч дарвал орос, хятад, солонгос, япон, герман, испани хэлийг Chrome орчуулна. Тухайн хэл дээр гарчиг, текст бичигдсэн бол тэр хэлний хуудас үүснэ.</p>
+      <div class="pseg" role="group" aria-label="Хэсэг">
+        <button type="button" class="btn sm" data-pk="blog" aria-pressed="true">Блог</button>
+        <button type="button" class="btn sm" data-pk="guide" aria-pressed="false">Аяллын гарын авлага</button>
+        <button type="button" class="btn sm" data-pk="faq" aria-pressed="false">Түгээмэл асуулт</button>
+      </div>
+      <div class="warnbox txbar" id="ptxBar" role="status" hidden></div>
+      <div id="postsEd"></div>
     </section>
 
     <section data-view="about" hidden>
@@ -375,8 +404,8 @@ dialog::backdrop{background:rgba(19,26,39,.45)}
 
 <div class="toast" id="toast" hidden role="status"></div>
 
-<script src="../data.js?v=20261217a"></script>
-<script src="../i18n.js?v=20261217a"></script>
+<script src="../data.js?v=20261223a"></script>
+<script src="../i18n.js?v=20261223a"></script>
 <script src="../map.js"></script>
 <script>
 (function () {
@@ -471,6 +500,8 @@ dialog::backdrop{background:rgba(19,26,39,.45)}
         S.dest = by.destinations ? clone(by.destinations.data) : clone(D.places);
         S.journeys = by.journeys ? clone(by.journeys.data) : clone(D.journeys);
         S.styles = by.styles ? clone(by.styles.data) : clone(D.styles);
+        ['blog', 'guide', 'faq'].forEach(function (k) { S[k] = by[k] && Array.isArray(by[k].data) ? clone(by[k].data) : null; });
+        postsDefaults();
         S.dirty = {};
         S.cur = 0; renderTours(); renderPlaces(); renderGallery();
         txBar();
@@ -497,6 +528,7 @@ dialog::backdrop{background:rgba(19,26,39,.45)}
       if (b.dataset.tab === 'sections') renderSections();
       if (b.dataset.tab === 'dest') renderDest();
       if (b.dataset.tab === 'about') renderAbout();
+      if (b.dataset.tab === 'posts') renderPosts();
       if (b.dataset.tab === 'settings') loadSettings();
       window.scrollTo(0, 0);
     };
@@ -1012,21 +1044,194 @@ dialog::backdrop{background:rgba(19,26,39,.45)}
     confirmBar('"' + (p.mn || p.en) + '" газрыг устгах уу?', function () { S.places.splice(S.pcur, 1); S.pcur = -1; markDirty('places'); renderPlaces(); });
   };
 
+  /* ---------- Blog, Travel guide, FAQ ----------
+     Saved as content keys blog, guide and faq. A GitHub Action builds a plain HTML page per article and language every hour
+     (tools/build-pages.mjs), so Google can read them. Each text field holds all eight languages: { en, mn, ru, zh, ko, ja, de, es }. */
+  var PL = [['en', 'EN'], ['mn', 'МН'], ['ru', 'RU'], ['zh', '中文'], ['ko', 'KO'], ['ja', 'JA'], ['de', 'DE'], ['es', 'ES']];
+  S.pk = 'blog'; S.pi = { blog: 0, guide: 0 }; S.pl = 'en';
+  function postsDefaults() {
+    ['blog', 'guide', 'faq'].forEach(function (k) {
+      if (S[k]) return;
+      S[k] = [];
+      fetch('../content/' + k + '.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
+        .then(function (d) { if (!S.dirty[k] && Array.isArray(d)) { S[k] = d; if (!$('[data-view=posts]').hidden) renderPosts(); } });
+    });
+  }
+  function pImg(x) { return !x ? '' : /^https?:\/\//.test(x) ? x : /\.(webp|jpe?g|png)$/i.test(x) ? '../' + x.replace(/^\/+/, '') : imgUrl(x); }
+  function slugify(t) { return String(t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80); }
+  function langDone(it, l) { return S.pk === 'faq' ? !!(it.q && it.q[l] && it.a && it.a[l]) : !!(it.title && it.title[l] && it.body && it.body[l]); }
+  function pageUrl(kind, slug, l) { return '../' + (l && l !== 'en' ? l + '/' : '') + kind + '/' + (slug ? slug + '/' : ''); }
+  function postProblems() {
+    var bad = '';
+    ['blog', 'guide'].forEach(function (k) {
+      var seen = {};
+      (S[k] || []).forEach(function (it) {
+        if (bad) return;
+        var nm = (it.title && (it.title.mn || it.title.en)) || 'Нэргүй';
+        if (!it.title || !String(it.title.en || '').trim()) bad = '«' + nm + '»: англи гарчиг заавал хэрэгтэй (Google-д англиар гарна).';
+        else if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(it.slug || '')) bad = '«' + nm + '»: вэб хаяг зөвхөн латин жижиг үсэг, тоо, зураастай байна.';
+        else if (seen[it.slug]) bad = 'Вэб хаяг давхацсан: ' + it.slug;
+        seen[it.slug] = 1;
+      });
+    });
+    (S.faq || []).forEach(function (it, i) { if (!bad && !(it.q && String(it.q.en || '').trim())) bad = (i + 1) + '-р асуултад англи хувилбар хэрэгтэй.'; });
+    return bad;
+  }
+  function renderPosts() {
+    $$('.pseg [data-pk]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pk === S.pk); b.onclick = function () { S.pk = b.dataset.pk; renderPosts(); }; });
+    ptxBar();
+    var el = $('#postsEd'), arr = S[S.pk] || [];
+    var pills = '<div class="lpills" role="group" aria-label="Хэл">' + PL.map(function (l) {
+      var miss = S.pk === 'faq' ? arr.some(function (x) { return !langDone(x, l[0]); }) : !(arr[S.pi[S.pk]] && langDone(arr[S.pi[S.pk]], l[0]));
+      return '<button type="button" data-pl="' + l[0] + '" aria-pressed="' + (S.pl === l[0]) + '"' + (miss ? ' class="miss"' : '') + '>' + l[1] + '<i>' + (miss ? '•' : '✓') + '</i></button>';
+    }).join('') + '</div>';
+    if (S.pk === 'faq') { renderFaq(el, arr, pills); return; }
+    var kind = S.pk, cur = Math.max(0, Math.min(S.pi[kind] || 0, arr.length - 1)); S.pi[kind] = cur;
+    var it = arr[cur];
+    var list = '<button type="button" class="bigadd" id="pAdd"><b>+</b><span>' + (kind === 'blog' ? 'Шинэ нийтлэл нэмэх' : 'Шинэ гарын авлага нэмэх') + '<small>Англи гарчиг, текст заавал. Монгол болон бусад хэлийг дараа нь нэмж болно.</small></span></button>' +
+      '<div class="tours"><aside><div class="tlist">' + arr.map(function (x, i) {
+        var n = PL.filter(function (l) { return langDone(x, l[0]); }).length;
+        return '<div class="titem' + (i === cur ? ' on' : '') + (x.hidden ? ' off' : '') + '"><button class="pick" data-pi="' + i + '"><b>' + esc((x.title && (x.title.mn || x.title.en)) || 'Нэргүй') + '</b><small>' + esc(x.date || '') + ' · ' + n + '/8 хэл' + (x.hidden ? '<span class="tag grey">нуусан</span>' : '') + '</small></button>' +
+          '<button class="icon" data-pu="' + i + '" aria-label="Дээш"' + (i ? '' : ' disabled') + '>↑</button><button class="icon" data-pd="' + i + '" aria-label="Доош"' + (i < arr.length - 1 ? '' : ' disabled') + '>↓</button></div>';
+      }).join('') + '</div></aside><div class="ed" id="pEd"></div></div>';
+    el.innerHTML = list;
+    $('#pAdd').onclick = function () {
+      var t = new Date().toISOString().slice(0, 10);
+      arr.unshift({ slug: 'new-' + Date.now().toString(36), date: t, img: '', tours: [], title: { en: '', mn: '' }, desc: { en: '', mn: '' }, body: { en: '', mn: '' }, hidden: true });
+      S.pi[kind] = 0; S.pl = 'en'; markDirty(kind); renderPosts();
+      toast('Шинэ хуудас нэмэгдлээ. Бичиж дуусаад «Сайтад нуух»-ийг болиулна уу.');
+    };
+    $$('[data-pi]', el).forEach(function (b) { b.onclick = function () { S.pi[kind] = +b.dataset.pi; renderPosts(); }; });
+    $$('[data-pu]', el).forEach(function (b) { b.onclick = function () { move(arr, +b.dataset.pu, -1); S.pi[kind] = +b.dataset.pu - 1; markDirty(kind); renderPosts(); }; });
+    $$('[data-pd]', el).forEach(function (b) { b.onclick = function () { move(arr, +b.dataset.pd, 1); S.pi[kind] = +b.dataset.pd + 1; markDirty(kind); renderPosts(); }; });
+    var ed = $('#pEd');
+    if (!it) { ed.innerHTML = '<div class="empty">Одоогоор хоосон байна. Дээрх «+» товчоор нэмнэ үү.</div>'; return; }
+    var l = S.pl, L1 = PL.filter(function (x) { return x[0] === l; })[0][1];
+    var dl = (it.desc && it.desc[l]) || '';
+    var tourOpts = (S.tours || []).map(function (t) { return '<label class="chk"><input type="checkbox" data-pt="' + esc(t.id) + '"' + ((it.tours || []).indexOf(t.id) >= 0 ? ' checked' : '') + '>' + esc((t.name && (t.name.mn || t.name.en)) || t.id) + '</label>'; }).join('');
+    ed.innerHTML =
+      '<div class="sec"><div class="sec-h"><h3>Текст</h3><span class="sp"></span>' + pills + '<p>Хэлээ сонгоод бичнэ. ✓ — тухайн хэлээр бэлэн, • — дутуу. Дутуу хэлний хуудас үүсэхгүй.</p></div>' +
+        '<label class="f"><span class="l">Гарчиг <span class="lng">' + L1 + '</span></span><input type="text" data-pf="title" value="' + esc((it.title && it.title[l]) || '') + '"></label>' +
+        '<label class="f"><span class="l">Товч тайлбар — Google-ийн хайлтад гарна <span class="lng">' + L1 + '</span> <span class="count' + (dl.length > 165 ? ' over' : '') + '" id="pdc">' + dl.length + '/160</span></span><textarea data-pf="desc" rows="2">' + esc(dl) + '</textarea></label>' +
+        '<label class="f"><span class="l">Нийтлэл <span class="lng">' + L1 + '</span></span><textarea class="pbody" data-pf="body">' + esc((it.body && it.body[l]) || '') + '</textarea></label>' +
+        '<p class="mdhelp">Бичих заавар: хоосон мөрөөр догол мөр тусгаарлана. <code>## Гарчиг</code> — дэд гарчиг, <code>- зүйл</code> — жагсаалт, <code>**тод**</code> — тод үг, <code>&gt; текст</code> — зөвлөгөөний хайрцаг, <code>[үг](https://…)</code> — холбоос. Аялал руу холбоос: <code>[7 хоногийн Говь](tour:gobi7)</code>, гарын авлага руу: <code>[Говь](guide:gobi-desert)</code>, захиалгын форм руу: <code>[Бидэнд бичих](home:plan)</code>.</p>' +
+      '</div>' +
+      '<div class="sec"><div class="sec-h"><h3>Тохиргоо</h3><span class="sp"></span><label class="chk"><input type="checkbox" data-ph' + (it.hidden ? ' checked' : '') + '>Сайтад нуух</label></div>' +
+        '<div class="grid2"><label class="f"><span class="l">Вэб хаяг (латин, жишээ нь gobi-desert)</span><input type="text" data-ps value="' + esc(it.slug || '') + '" pattern="[a-z0-9-]+" spellcheck="false" autocapitalize="off"></label>' +
+        '<label class="f"><span class="l">Огноо</span><input type="date" data-pdt value="' + esc(it.date || '') + '"></label></div>' +
+        '<p class="mdhelp">Хуудасны хаяг: <a href="' + pageUrl(kind, it.slug, '') + '" target="_blank" rel="noopener">skylandmongolia.com/' + kind + '/' + esc(it.slug || '') + '/</a> (хадгалснаас 1 цагийн дараа нээгдэнэ). Нийтэлсний дараа хаягийг бүү өөрчил — Google хуучин хаягаар хайна.</p>' +
+        '<div class="f"><span class="l">Нүүр зураг</span><div class="pcover">' + (it.img ? '<img src="' + esc(pImg(it.img)) + '" alt="">' : '') + '<button type="button" class="btn sm" id="pImgBtn">' + (it.img ? 'Зураг солих' : 'Зураг сонгох') + '</button></div></div>' +
+        '<div class="f full"><span class="l">Энд очдог аяллууд (нийтлэлийн хажууд гарна)</span><div class="checks">' + tourOpts + '</div></div>' +
+      '</div>' +
+      '<div class="sec"><div class="sec-h"><h3>Устгах</h3><p>Түр нуух бол «Сайтад нуух»-ийг ашиглаарай. Устгасан ч «Өмнөх хувилбар»-аас сэргээж болно.</p></div><p style="margin:0"><button class="btn sm danger" id="pDel">Энэ хуудсыг устгах</button></p></div>';
+    $$('[data-pl]', ed).forEach(function (b) { b.onclick = function () { S.pl = b.dataset.pl; renderPosts(); }; });
+    $$('[data-pf]', ed).forEach(function (x) {
+      x.addEventListener('input', function () {
+        var f = x.dataset.pf; it[f] = it[f] && typeof it[f] === 'object' ? it[f] : {}; it[f][l] = x.value; markDirty(kind);
+        if (f === 'desc') { var c = $('#pdc'); c.textContent = x.value.length + '/160'; c.classList.toggle('over', x.value.length > 165); }
+        if (f === 'title') {
+          var b = $$('#postsEd .titem')[cur]; if (b) $('b', b).textContent = it.title.mn || it.title.en || 'Нэргүй';
+          if (l === 'en' && /^new-/.test(it.slug || '')) { it.slug = slugify(x.value) || it.slug; var si = $('[data-ps]', ed); if (si) si.value = it.slug; }
+        }
+      });
+    });
+    $('[data-ps]', ed).addEventListener('change', function () {
+      var v = slugify(this.value);
+      if (!v) { this.value = it.slug; return; }
+      if (arr.some(function (x, i) { return i !== cur && x.slug === v; })) { toast('Ийм хаяг аль хэдийн байна.', true); this.value = it.slug; return; }
+      it.slug = v; this.value = v; markDirty(kind);
+    });
+    $('[data-pdt]', ed).onchange = function () { it.date = this.value; markDirty(kind); };
+    $('[data-ph]', ed).onchange = function () { it.hidden = this.checked; markDirty(kind); renderPosts(); };
+    $$('[data-pt]', ed).forEach(function (c) { c.onchange = function () { it.tours = $$('[data-pt]', ed).filter(function (x) { return x.checked; }).map(function (x) { return x.dataset.pt; }); markDirty(kind); }; });
+    $('#pImgBtn').onclick = function () { pick(it.img, function (v) { it.img = v || ''; markDirty(kind); renderPosts(); }, { max: 1800 }); };
+    $('#pDel').onclick = function () { confirmBar('«' + ((it.title && (it.title.mn || it.title.en)) || 'Нэргүй') + '»-г устгах уу?', function () { arr.splice(cur, 1); S.pi[kind] = Math.max(0, cur - 1); markDirty(kind); renderPosts(); }); };
+  }
+  function renderFaq(el, arr, pills) {
+    var l = S.pl, L1 = PL.filter(function (x) { return x[0] === l; })[0][1];
+    el.innerHTML = '<div class="sec"><div class="sec-h"><h3>Асуулт, хариулт</h3><span class="sp"></span>' + pills + '<p>Хэлээ сонгоод бичнэ. Сайтын skylandmongolia.com/faq/ хуудсанд энэ дарааллаар гарна. Google-ийн хайлтад асуулт-хариултаар гарах боломжтой.</p></div>' +
+      arr.map(function (x, i) {
+        return '<div class="fq"><div class="fq-h"><b>' + (i + 1) + '-р асуулт' + (l !== 'en' && x.q && x.q.en ? ' · EN: ' + esc(x.q.en) : '') + '</b>' +
+          '<button class="icon" data-fu="' + i + '" aria-label="Дээш"' + (i ? '' : ' disabled') + '>↑</button><button class="icon" data-fd="' + i + '" aria-label="Доош"' + (i < arr.length - 1 ? '' : ' disabled') + '>↓</button><button class="icon" data-fx="' + i + '" aria-label="Устгах">✕</button></div>' +
+          '<label class="f"><span class="l">Асуулт <span class="lng">' + L1 + '</span></span><input type="text" data-fq="' + i + '" value="' + esc((x.q && x.q[l]) || '') + '"></label>' +
+          '<label class="f"><span class="l">Хариулт <span class="lng">' + L1 + '</span></span><textarea rows="5" data-fa="' + i + '">' + esc((x.a && x.a[l]) || '') + '</textarea></label></div>';
+      }).join('') +
+      '<p style="margin:0"><button type="button" class="btn sm" id="fAdd">+ Асуулт нэмэх</button></p></div>';
+    $$('[data-pl]', el).forEach(function (b) { b.onclick = function () { S.pl = b.dataset.pl; renderPosts(); }; });
+    var inp = function (k) { return function () { var x = arr[+this.dataset[k === 'q' ? 'fq' : 'fa']]; x[k] = x[k] || {}; x[k][l] = this.value; markDirty('faq'); }; };
+    $$('[data-fq]', el).forEach(function (x) { x.addEventListener('input', inp('q')); });
+    $$('[data-fa]', el).forEach(function (x) { x.addEventListener('input', inp('a')); });
+    $$('[data-fu]', el).forEach(function (b) { b.onclick = function () { move(arr, +b.dataset.fu, -1); markDirty('faq'); renderPosts(); }; });
+    $$('[data-fd]', el).forEach(function (b) { b.onclick = function () { move(arr, +b.dataset.fd, 1); markDirty('faq'); renderPosts(); }; });
+    $$('[data-fx]', el).forEach(function (b) { b.onclick = function () { var x = arr[+b.dataset.fx]; confirmBar('«' + ((x.q && (x.q.mn || x.q.en)) || 'Асуулт') + '»-г устгах уу?', function () { arr.splice(+b.dataset.fx, 1); markDirty('faq'); renderPosts(); }); }; });
+    $('#fAdd').onclick = function () { arr.push({ id: 'q' + Date.now().toString(36), q: { en: '', mn: '' }, a: { en: '', mn: '' } }); S.pl = 'en'; markDirty('faq'); renderPosts(); };
+  }
+  /* missing languages: translate from English with Chrome's built-in translator (keeps ## headings, - lists and [links](…)) */
+  function postsMissing() {
+    var jobs = [];
+    ['blog', 'guide'].forEach(function (k) { (S[k] || []).forEach(function (it) { if (!it.title || !it.title.en || !it.body || !it.body.en) return; TXL.forEach(function (l) { ['title', 'desc', 'body'].forEach(function (f) { if (it[f] && it[f].en && !(it[f][l[0]] || '').trim()) jobs.push({ k: k, o: it, f: f, l: l[0] }); }); }); }); });
+    (S.faq || []).forEach(function (it) { if (!it.q || !it.q.en || !it.a || !it.a.en) return; TXL.forEach(function (l) { ['q', 'a'].forEach(function (f) { if (!(it[f][l[0]] || '').trim()) jobs.push({ k: 'faq', o: it, f: f, l: l[0] }); }); }); });
+    return jobs;
+  }
+  function ptxBar() {
+    var bar = $('#ptxBar'); if (!bar || !S.blog) return;
+    var jobs = postsMissing(), n = {}; jobs.forEach(function (j) { n[j.k + j.o.slug + (j.o.id || '')] = 1; });
+    var cnt = Object.keys(n).length;
+    if (!cnt) { bar.hidden = true; bar.innerHTML = ''; return; }
+    bar.hidden = false;
+    bar.innerHTML = '<span><b>' + cnt + ' нийтлэл, асуулт бусад 6 хэлээр орчуулагдаагүй.</b> Орчуулаагүй хэлээр хуудас үүсэхгүй.</span>' +
+      (txCan() ? '<button type="button" class="btn sm pri" id="ptxGo">6 хэлээр орчуулах</button><span id="ptxMsg"></span>' : '<span>Орчуулахын тулд энэ хуудсыг <b>компьютер дээрх Google Chrome</b>-оор нээнэ үү.</span>');
+    var go = $('#ptxGo'); if (go) go.onclick = ptxRun;
+  }
+  function trLine(tr, ln) {
+    var m = /^(\s*(?:#{2,3}\s+|[-•]\s+|\d+[.)]\s+|>\s?)?)(.*)$/.exec(ln), pre = m[1], body = m[2];
+    if (!body.trim()) return Promise.resolve(ln);
+    var parts = [], re = /\[([^\]]+)\]\(([^)\s]+)\)/g, last = 0, x;
+    while ((x = re.exec(body))) { if (x.index > last) parts.push({ t: body.slice(last, x.index) }); parts.push({ t: x[1], href: x[2] }); last = re.lastIndex; }
+    if (last < body.length) parts.push({ t: body.slice(last) });
+    return Promise.all(parts.map(function (p) { return /\p{L}/u.test(p.t) ? tr.translate(p.t).then(function (r) { return (/^\s/.test(p.t) ? ' ' : '') + r + (/\s$/.test(p.t) ? ' ' : ''); }) : Promise.resolve(p.t); }))
+      .then(function (out) { return pre + out.map(function (t, i) { return parts[i].href ? '[' + t.trim() + '](' + parts[i].href + ')' : t; }).join(''); });
+  }
+  function ptxRun() {
+    if (txBusy) return;
+    var jobs = postsMissing(); if (!jobs.length) return;
+    txBusy = true;
+    var go = $('#ptxGo'), say = function (t) { var m = $('#ptxMsg'); if (m) m.textContent = t; };
+    if (go) go.disabled = true;
+    var need = TXL.filter(function (l) { return jobs.some(function (j) { return j.l === l[0]; }); });
+    var makers = {}; need.forEach(function (l) { makers[l[0]] = Translator.create({ sourceLanguage: 'en', targetLanguage: l[0], monitor: function (m) { m.addEventListener('downloadprogress', function (e) { say(l[1] + ' хэлний загвар татаж байна… ' + Math.round((e.loaded || 0) * 100) + '%'); }); } }); });
+    var done = 0, keys = {};
+    jobs.reduce(function (p, j) {
+      return p.then(function () { return makers[j.l]; }).then(function (tr) {
+        return String(j.o[j.f].en).split('\n').reduce(function (q, ln) { return q.then(function (acc) { return trLine(tr, ln).then(function (r) { acc.push(r); return acc; }); }); }, Promise.resolve([]))
+          .then(function (lines) { j.o[j.f][j.l] = lines.join('\n'); keys[j.k] = 1; done++; say('Орчуулж байна… ' + done + '/' + jobs.length); });
+      });
+    }, Promise.resolve()).then(function () {
+      txBusy = false; Object.keys(keys).forEach(markDirty); renderPosts();
+      toast('Орчуулж дууслаа. Шалгаад «Хадгалах» дарна уу.');
+    }).catch(function (e) {
+      txBusy = false; if (go) go.disabled = false; say('');
+      toast('Орчуулж чадсангүй: ' + ((e && e.message) || e) + '. Компьютер дээрх Google Chrome-оор дахин оролдоно уу.', true);
+    });
+  }
+
   /* ---------- save ---------- */
   $('#saveBtn').onclick = function () {
     var bad = []; S.tours.forEach(function (t) { if (t.hidden) return; problems(t).forEach(function (p) { if (/олдсонгүй|2 зогсоол/.test(p)) bad.push((t.name.mn || t.name.en) + ': ' + p); }); });
     if (bad.length) { toast(bad[0], true); return; }
+    var savedPosts = !!(S.dirty.blog || S.dirty.guide || S.dirty.faq);
+    var pbad = postProblems(); if (pbad) { toast(pbad, true); return; }
     var btn = this; btn.disabled = true; setStatus('Хадгалж байна…');
     var jobs = [];
     if (S.dirty.places) jobs.push(function () { return api('save', { key: 'places', data: S.places }); });
     if (S.dirty.tours || S.dirty.places) jobs.push(function () { return api('save', { key: 'tours', data: S.tours }); });
-    var more = { gallery: function () { return S.gallery; }, site: function () { return S.site; }, hero: function () { return S.hero; }, destinations: function () { return S.dest; }, journeys: function () { return S.journeys; }, styles: function () { return S.styles; } };
+    var more = { gallery: function () { return S.gallery; }, site: function () { return S.site; }, hero: function () { return S.hero; }, destinations: function () { return S.dest; }, journeys: function () { return S.journeys; }, styles: function () { return S.styles; }, blog: function () { return S.blog; }, guide: function () { return S.guide; }, faq: function () { return S.faq; } };
     Object.keys(more).forEach(function (k) { if (S.dirty[k]) jobs.push(function () { return api('save', { key: k, data: more[k]() }); }); });
     var badD = S.dest.filter(function (p) { return !p.hidden && (!p.img || !p.id || !p.name || !(p.name.en || p.name.mn)); });
     if (S.dirty.destinations && badD.length) { btn.disabled = false; setStatus('Хадгалаагүй өөрчлөлттэй', true); toast('Очих газар бүрт зураг, нэр, газрын зургийн цэг хэрэгтэй.', true); return; }
     jobs.reduce(function (p, job) { return p.then(function (r) { if (r && !r.ok) return r; return job(); }); }, Promise.resolve(null))
       .then(function (r) {
-        if (r && r.ok) { S.dirty = {}; setStatus('Хадгаллаа · ' + new Date().toLocaleTimeString('mn-MN')); toast('Хадгаллаа. Сайт дээр шууд харагдана.'); txBar(); }
+        if (r && r.ok) { S.dirty = {}; setStatus('Хадгаллаа · ' + new Date().toLocaleTimeString('mn-MN')); toast(savedPosts ? 'Хадгаллаа. Блог, гарын авлагын хуудсууд 1 цагийн дотор шинэчлэгдэнэ.' : 'Хадгаллаа. Сайт дээр шууд харагдана.'); txBar(); ptxBar(); }
         else { btn.disabled = false; setStatus('Хадгалж чадсангүй', true); toast('Хадгалж чадсангүй: ' + ((r && r.error) || 'сүлжээ'), true); }
       }).catch(function () { btn.disabled = false; setStatus('Хадгалж чадсангүй', true); toast('Сервертэй холбогдож чадсангүй.', true); });
   };
@@ -1233,14 +1438,14 @@ dialog::backdrop{background:rgba(19,26,39,.45)}
   /* ---------- history ---------- */
   function loadHistory() {
     var el = $('#hist'); el.innerHTML = '<div class="empty">Ачаалж байна…</div>';
-    var HK = ['tours', 'places', 'gallery', 'site', 'hero', 'destinations', 'journeys', 'styles'];
+    var HK = ['tours', 'places', 'gallery', 'site', 'hero', 'destinations', 'journeys', 'styles', 'blog', 'guide', 'faq'];
     Promise.all(HK.map(function (k) { return api('history', { key: k }); })).then(function (rs) {
       var items = [];
       rs.forEach(function (j, k) { (j.items || []).forEach(function (x) { x.key = HK[k]; items.push(x); }); });
       items.sort(function (a, b) { return b.id - a.id; });
       if (!items.length) { el.innerHTML = '<div class="empty">Одоогоор өмнөх хувилбар алга. Анх хадгалсны дараа энд гарч ирнэ.</div>'; return; }
       el.innerHTML = items.map(function (x) {
-        var HN = { tours: 'Аяллууд', places: 'Газрын зургийн цэгүүд', gallery: 'Галерей', site: 'Хэсгийн зураг, бичлэг, бидний тухай', hero: 'Нүүр зураг', destinations: 'Очих газрууд', journeys: 'Санал болгох маршрут', styles: 'Аяллын хэв маяг' };
+        var HN = { blog: 'Блог', guide: 'Аяллын гарын авлага', faq: 'Түгээмэл асуулт', tours: 'Аяллууд', places: 'Газрын зургийн цэгүүд', gallery: 'Галерей', site: 'Хэсгийн зураг, бичлэг, бидний тухай', hero: 'Нүүр зураг', destinations: 'Очих газрууд', journeys: 'Санал болгох маршрут', styles: 'Аяллын хэв маяг' };
         return '<div class="hrow"><b>' + (HN[x.key] || x.key) + '</b><small>' + new Date(x.saved_at).toLocaleString('mn-MN') + ' хүртэлх хувилбар' + (x.note ? ' · ' + esc(x.note) : '') + '</small><span style="flex:1"></span><button class="btn sm" data-rs="' + x.id + '">Сэргээх</button></div>';
       }).join('');
       $$('[data-rs]', el).forEach(function (b) {

@@ -290,3 +290,5 @@ window.SKY.addMap('zh', {
 "Ügii Lake": "乌吉湖",
 "Orkhon Valley & Central Mongolia 🇲🇳": "鄂尔浑河谷与蒙古中部 🇲🇳"
 });
+/* Travel guide, Blog and FAQ links (Nomad Web Studio, Dec 2026) */
+(function (t) { if (!t) return; var m = {"nav.guide": "旅行指南", "nav.blog": "博客", "nav.faq": "常见问题", "gd.title": "出发前了解蒙古", "gd.lead": "各地区、季节与游牧习俗，由为我们开车、带团的本地人讲解。", "gd.all": "完整旅行指南", "gd.faq": "常见问题"}; for (var k in m) t[k] = m[k]; })(window.SKY.t && window.SKY.t['zh']);
